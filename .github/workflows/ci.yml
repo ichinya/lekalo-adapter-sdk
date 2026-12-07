@@ -21,7 +21,7 @@ jobs:
           package-manager-cache: false
       - run: node scripts/check-protocol-inputs.mjs
       - run: node scripts/generate-adapter-sdk.mjs --check
-      - run: node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs
+      - run: node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs
       - run: node sdk/typescript/test/vectors.mjs
       - run: node scripts/test-adapter-sdk-packages.mjs --verify --language typescript
       - name: Verify protocol schemas

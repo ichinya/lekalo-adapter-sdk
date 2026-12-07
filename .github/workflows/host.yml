@@ -56,6 +56,20 @@ jobs:
           # platform extensions; every dependency-free suite is unaffected.
           extensions: mbstring, openssl, pdo_sqlite, sqlite3, tokenizer, xml, dom, xmlwriter, ctype, fileinfo, iconv, session
         id: php
+      - name: Select a relocatable PHP CLI for macOS host compatibility
+        if: runner.os == 'macOS'
+        run: |
+          # The pinned host stages a copy of php. Homebrew's @loader_path
+          # dependencies resolve relative to the old installation directory.
+          test "$(uname -m)" = arm64
+          php_dir=$(mktemp -d "$RUNNER_TEMP/lekalo-php-cli.XXXXXXXX")
+          cd "$php_dir"
+          archive=php-8.3.37-cli-macos-aarch64.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" "https://dl.static-php.dev/v3/php-bin/common/$archive"
+          echo "13eae06507c809ad072f2097779d98197d82bac49afd363782c3597e69af2b64  $archive" | shasum -a 256 --check
+          tar -xzf "$archive" php
+          ./php -n -r 'exit(PHP_VERSION === "8.3.37" && extension_loaded("tokenizer") && extension_loaded("pdo_sqlite") ? 0 : 1);'
+          echo "$php_dir" >> "$GITHUB_PATH"
       - name: Provision the pinned Go toolchain for the client-SDK gate (issue #72)
         uses: actions/setup-go@v7
         with:
