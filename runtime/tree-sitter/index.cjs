@@ -64,17 +64,29 @@ async function evaluate(config, input, directory, extra) {
   }
 }
 
-exports.run = async function run(config, directory, extra) {
+exports.run = async function run(config, directory, extra, service) {
   const request = JSON.parse(readFileSync(0, 'utf8'));
   if (request.protocol !== 'lekalo/runtime/v1') throw Error('protocol');
+  const operations = ['check'];
+  if (service !== undefined) {
+    if (!Array.isArray(service.operations) || typeof service.handle !== 'function') throw Error('service');
+    for (const operation of service.operations) {
+      if (typeof operation !== 'string' || !operation || operation === 'describe' || operations.includes(operation)) {
+        throw Error('service-operation');
+      }
+      operations.push(operation);
+    }
+  }
   let result;
   if (request.operation === 'describe') {
-    result = {id: config.id, version: config.version, operations: ['check'],
+    result = {id: config.id, version: config.version, operations,
       capabilities: ['source.declarations/v1', 'source.matches/v1', ...(config.capabilities || [])],
       rules_api: ['lekalo/contract-rules/v1']};
   } else if (request.operation === 'check') {
     try { result = await evaluate(config, request.input, directory, extra); }
     catch { result = {state: 'partial', facts: {}}; }
+  } else if (operations.includes(request.operation)) {
+    result = await service.handle(request.operation, request.input);
   } else { throw Error('operation'); }
   process.stdout.write(JSON.stringify({protocol: request.protocol, request_id: request.request_id, result}));
 };
