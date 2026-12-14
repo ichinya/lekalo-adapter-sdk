@@ -2,14 +2,17 @@
 
 Optional SDKs for independently authored Lekalo adapters. The host does not link this repository or register its implementation languages.
 
-The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,149-vector corpus live here. Their existing `lekalo.target/v1` API and versions are preserved. The newer `lekalo/runtime/v1` contract is pinned in `contracts/external-runtime.schema.v1.json`; these legacy SDK helpers must not be presented as an implementation of that different protocol.
+The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,149-vector corpus live here. Their existing `lekalo.target/v1` API and versions are preserved. The newer `lekalo/runtime/v1` contract is pinned in `contracts/external-runtime.schema.v1.json`; legacy `lekalo.target/v1` SDK helpers must not be presented as an implementation of that different protocol. For authoring new `lekalo/runtime/v1` runtimes and services, use the dedicated helpers under [`sdk/runtime-v1/`](sdk/runtime-v1/README.md) or the shared Tree-sitter library under [`runtime/tree-sitter/`](runtime/tree-sitter/README.md).
 
 ## Develop and verify
 
-- `node scripts/generate-adapter-sdk.mjs --check` checks reproducible generation for all four packages.
-- `node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs`
+- `node scripts/generate-adapter-sdk.mjs --check` checks reproducible generation for all four legacy `lekalo.target/v1` packages.
+- `node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs sdk/runtime-v1/node/test.mjs`
 - `node sdk/typescript/test/vectors.mjs` runs the TypeScript codec corpus without a host checkout.
+- `python3 -B -m unittest discover -s sdk/runtime-v1/python -p 'test_*.py' -v`
+- `php sdk/runtime-v1/php/test.php`
 - `cargo test --locked --manifest-path sdk/rust/Cargo.toml`
+- `cargo test --manifest-path sdk/runtime-v1/rust/Cargo.toml`
 - `cd sdk/go && go test ./...`
 - `node scripts/test-adapter-sdk-contracts.mjs` requires Ajv 8.20.0 in `LEKALO_AJV_NODE_PATH`.
 - `node scripts/test-adapter-sdk-packages.mjs --verify --language typescript` verifies a detached packed consumer. `--language all` additionally requires Rust, Go and PHP >=8.3.

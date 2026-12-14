@@ -1,0 +1,15 @@
+[package]
+name = "lekalo-runtime-v1"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+description = "Minimal typed helper crate for authoring lekalo/runtime/v1 external runtimes and services."
+repository = "https://github.com/ichinya/lekalo-adapter-sdk"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
