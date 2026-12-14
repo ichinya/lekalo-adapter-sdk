@@ -1,4 +1,18 @@
-# Lekalo adapter SDKs (issue #106)
+# Lekalo adapter SDKs (issue #106 & `lekalo/runtime/v1`)
+
+## `lekalo/runtime/v1` helpers
+
+Lightweight helpers for authoring external runtimes and services on the
+`lekalo/runtime/v1` process protocol live under [`sdk/runtime-v1/`](runtime-v1/README.md):
+
+| Helper | Language | Root |
+| --- | --- | --- |
+| Node ESM (`serveRuntime`) | Node ≥ 24 (zero-dep) | [`sdk/runtime-v1/node`](runtime-v1/node/) |
+| Python (`lekalo_runtime_v1`) | Python ≥ 3.10 (stdlib only) | [`sdk/runtime-v1/python`](runtime-v1/python/) |
+| PHP (`Lekalo\RuntimeV1`) | PHP ≥ 8.3 (zero-dep) | [`sdk/runtime-v1/php`](runtime-v1/php/) |
+| Rust (`lekalo-runtime-v1`) | Rust ≥ 1.89 (`serde`, `serde_json`) | [`sdk/runtime-v1/rust`](runtime-v1/rust/) |
+
+## Legacy `lekalo.target/v1` adapter SDKs (issue #106)
 
 Four optional, independently packaged SDKs over the canonical
 `lekalo.target/v1` JSON wire contracts, plus one shared vector corpus:

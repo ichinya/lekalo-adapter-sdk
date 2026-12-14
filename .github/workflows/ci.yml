@@ -21,7 +21,7 @@ jobs:
           package-manager-cache: false
       - run: node scripts/check-protocol-inputs.mjs
       - run: node scripts/generate-adapter-sdk.mjs --check
-      - run: node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs
+      - run: node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs sdk/runtime-v1/node/test.mjs
       - run: node sdk/typescript/test/vectors.mjs
       - run: node scripts/test-adapter-sdk-packages.mjs --verify --language typescript
       - name: Verify protocol schemas
@@ -30,6 +30,14 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/lekalo-ajv" --no-save --ignore-scripts --no-audit --no-fund ajv@8.20.0
           node scripts/test-adapter-sdk-contracts.mjs
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -B -m unittest discover -s sdk/runtime-v1/python -p 'test_*.py' -v
   rust:
     runs-on: ubuntu-latest
     steps:
@@ -39,6 +47,9 @@ jobs:
       - run: cargo clippy --manifest-path sdk/rust/Cargo.toml --workspace --all-targets --locked -- -D warnings
       - run: cargo test --locked --manifest-path sdk/rust/Cargo.toml
       - run: cargo test --manifest-path sdk/expression-provider/Cargo.toml
+      - run: cargo fmt --manifest-path sdk/runtime-v1/rust/Cargo.toml --all -- --check
+      - run: cargo clippy --manifest-path sdk/runtime-v1/rust/Cargo.toml --all-targets --locked -- -D warnings
+      - run: cargo test --locked --manifest-path sdk/runtime-v1/rust/Cargo.toml
   go:
     runs-on: ubuntu-latest
     steps:
@@ -59,3 +70,4 @@ jobs:
           extensions: tokenizer
           tools: none
       - run: php sdk/php/test/vectors.php
+      - run: php sdk/runtime-v1/php/test.php
