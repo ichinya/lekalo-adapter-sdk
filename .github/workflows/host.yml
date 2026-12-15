@@ -109,7 +109,7 @@ jobs:
         timeout-minutes: 15
         env:
           LEKALO_SDK_VECTOR_TRACE: "1"
-        run: node scripts/test-adapter-sdk-vectors.mjs --language all
+        run: node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-vectors.mjs --language all
       - name: Run the adapter-SDK Go unit smoke (issue #106 review r2 #17)
         # The Go SDK ships its own smoke suite beside the vectors runner
         # so `go test ./...` exercises the runtime directly.
@@ -122,8 +122,8 @@ jobs:
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          node scripts/test-adapter-sdk-conformance.mjs --language all --profile strict --repeats 3 --timeout-ms 60000
-          node scripts/test-adapter-sdk-packages.mjs --verify
+          node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-conformance.mjs --language all --profile strict --repeats 3 --timeout-ms 60000
+          node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-packages.mjs --verify
       - uses: ichinya/lekalo-adapter-sdk/.github/actions/expression-conformance@1053547d61d6d2a0ae2310a035ab9ab8d672930d
       - name: Remove the CI-only AppArmor launcher prerequisite
         if: always() && runner.os == 'Linux'
