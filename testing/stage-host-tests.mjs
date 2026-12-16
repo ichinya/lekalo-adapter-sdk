@@ -16,12 +16,31 @@ if (existsSync(manifest)) {
     rmSync(join(host, scope), {recursive: true, force: true});
   }
   const paths = execFileSync('git', ['-C', candidate, 'ls-files', '-z', '--', 'host-tests/'], {encoding:'utf8'}).split('\0').filter(Boolean);
+  const stagedTests = new Map();
   for (const path of paths) {
     const relative = path.slice('host-tests/'.length);
     assert.ok(scopes.some(scope => relative === scope || relative.startsWith(scope + '/')), 'Unowned test file: ' + relative);
     const destination = join(host, relative);
     mkdirSync(dirname(destination), {recursive: true});
     copyFileSync(join(candidate, path), destination);
+    const testMatch = relative.match(/^(crates\/lekalo-(?:cli|core))\/(tests\/([\w-]+)(?:\/main)?\.rs)$/);
+    if (testMatch) {
+      const [, crateDir, relPath, testName] = testMatch;
+      let entries = stagedTests.get(crateDir);
+      if (!entries) { entries = new Map(); stagedTests.set(crateDir, entries); }
+      entries.set(testName, relPath);
+    }
+  }
+  for (const [crateDir, entries] of stagedTests) {
+    const cargoPath = join(host, crateDir, 'Cargo.toml');
+    const cargoToml = readFileSync(cargoPath, 'utf8');
+    if (!/^\s*autotests\s*=\s*false\b/m.test(cargoToml)) continue;
+    let extra = '';
+    for (const [testName, relPath] of [...entries.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+      if (cargoToml.includes(`path = "${relPath}"`)) continue;
+      extra += `\n[[test]]\nname = "${testName}"\npath = "${relPath}"\n`;
+    }
+    if (extra) appendFileSync(cargoPath, extra);
   }
 }
 const overrides = {[id]:candidate};

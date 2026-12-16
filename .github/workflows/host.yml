@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: ichinya/lekalo-adapter-sdk/.github/actions/stage-host-tests@ebe6ce17bd948d52850fb1a600e07a1ddbee7062
         with:
-          host: 175485a1b71bc61e18cfbd0ad72531e74ec52bad
+          host: aad157638c0575e1dcea0da0bd13dffe0f1835d2
       - name: Provision pinned external integration packages
         run: node scripts/external-tool.mjs --provision
       - name: Use physical temporary paths for synthetic project fixtures
@@ -128,7 +128,7 @@ jobs:
           set -euo pipefail
           node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-conformance.mjs --language all --profile strict --repeats 3 --timeout-ms 60000
           node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-packages.mjs --verify
-      - uses: ichinya/lekalo-adapter-sdk/.github/actions/expression-conformance@1053547d61d6d2a0ae2310a035ab9ab8d672930d
+      - uses: ./.ci/candidate/.github/actions/expression-conformance
       - name: Remove the CI-only AppArmor launcher prerequisite
         if: always() && runner.os == 'Linux'
         timeout-minutes: 1

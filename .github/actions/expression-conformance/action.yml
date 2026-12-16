@@ -22,5 +22,24 @@ runs:
         cp "$suite/projection.rs" crates/lekalo-core/tests/renderer_projection.rs
         cp "$suite/programs.rs" crates/lekalo-core/tests/renderer_programs.rs
         cp "$suite/cli.rs" crates/lekalo-cli/tests/renderer_cli.rs
+        node --input-type=module <<'NODE'
+        import {appendFileSync, readFileSync} from 'node:fs';
+        for (const [crateDir, tests] of [
+          ['crates/lekalo-core', ['renderer_projection', 'renderer_programs']],
+          ['crates/lekalo-cli', ['renderer_cli']],
+        ]) {
+          const cargoPath = `${crateDir}/Cargo.toml`;
+          const cargoToml = readFileSync(cargoPath, 'utf8');
+          if (!/^\s*autotests\s*=\s*false\b/m.test(cargoToml)) continue;
+          let extra = '';
+          for (const name of tests) {
+            const relPath = `tests/${name}.rs`;
+            if (!cargoToml.includes(`path = "${relPath}"`)) {
+              extra += `\n[[test]]\nname = "${name}"\npath = "${relPath}"\n`;
+            }
+          }
+          if (extra) appendFileSync(cargoPath, extra);
+        }
+        NODE
         cargo test --locked -p lekalo-core --test renderer_projection --test renderer_programs
         cargo test --locked -p lekalo-cli --test renderer_cli
