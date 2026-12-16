@@ -43,6 +43,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            sdk/rust -> sdk/rust/target
+            sdk/expression-provider -> sdk/expression-provider/target
+            sdk/runtime-v1/rust -> sdk/runtime-v1/rust/target
+          shared-key: ci-rust
+          cache-on-failure: false
       - run: cargo fmt --manifest-path sdk/rust/Cargo.toml --all -- --check
       - run: cargo clippy --manifest-path sdk/rust/Cargo.toml --workspace --all-targets --locked -- -D warnings
       - run: cargo test --locked --manifest-path sdk/rust/Cargo.toml
