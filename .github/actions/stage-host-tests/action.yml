@@ -4,6 +4,14 @@ inputs:
   host:
     description: Exact host commit used by the integration suite
     required: true
+  node:
+    description: Install Node.js for package-owned JavaScript tests
+    required: false
+    default: 'false'
+  fixture-support:
+    description: Include versioned helper scripts used by the TypeScript and Laravel host suites
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -20,10 +28,45 @@ runs:
       with:
         path: .ci/candidate
         persist-credentials: false
+    # These are test inputs from v1.3.9. Only the two adapter suites use
+    # them. Build the CLI and its services from inputs.host in all cases.
+    - uses: actions/checkout@v7
+      if: inputs.fixture-support == 'true'
+      with:
+        repository: ichinya/lekalo
+        ref: aa36ac2a29ac4307f4190bed9f74dc66ed9a7e3e
+        path: .ci/fixture-support
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /scripts/lib/ai-lint-contract-gate.mjs
+          /scripts/lib/ci-workflow.mjs
+          /scripts/lib/docs-maintenance.mjs
+          /scripts/lib/fixture-git.mjs
+          /scripts/lib/reference-clock-probe.mjs
+          /scripts/gen-worklog-changelog-attachments.mjs
+          /scripts/gen-worklog-changelog-contracts.mjs
+          /scripts/gen-worklog-changelog-pilot-fixture.mjs
+          /scripts/gen-worklog-changelog-scenarios.mjs
+    - name: Install versioned test fixtures
+      if: inputs.fixture-support == 'true'
+      shell: bash
+      run: cp -R .ci/fixture-support/scripts/. scripts/
     - uses: actions/setup-node@v7
+      if: inputs.node == 'true'
       with:
         node-version: 24.x
         package-manager-cache: false
-    - name: Install the candidate's test inputs
+    - uses: dtolnay/rust-toolchain@stable
+    - uses: actions/setup-go@v7
+      with:
+        go-version: '1.25'
+        cache: false
+    - name: Install the candidate's test inputs and host tools
       shell: bash
-      run: node "$GITHUB_ACTION_PATH/../../../testing/stage-host-tests.mjs"
+      run: |
+        set -euo pipefail
+        tools="$RUNNER_TEMP/lekalo-package-ci"
+        cargo run --quiet --locked --target-dir "$tools" --manifest-path "$GITHUB_ACTION_PATH/../../../testing/Cargo.toml" -- stage
+        cargo build --locked --target-dir "$tools" --manifest-path scripts/ci/Cargo.toml --bin lekalo-external-tool --bin materialize-reference-project
+        echo "$tools/debug" >> "$GITHUB_PATH"

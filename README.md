@@ -28,3 +28,27 @@ LEKALO_BIN=/absolute/path/lekalo node scripts/test-adapter-sdk-conformance.mjs -
 `protocol-inputs.lock.json` records the exact host commit and hashes of the public schemas and handwritten test controls. These are reviewed protocol inputs, not runtime implementation dependencies. Update those pins deliberately when adopting a host contract change.
 
 See [SDK guide](sdk/README.md), [specification](sdk/spec.md) and [generation inputs](sdk/schema-inputs.json).
+
+## Package integration tests
+
+In a package checkout set `LEKALO_BIN` to an absolute CLI path. Install the
+package executable on PATH if its manifest selects a native command. Run
+
+```sh
+cargo run --locked --manifest-path ../lekalo-adapter-sdk/testing/Cargo.toml -- contract
+```
+
+The runner reads `test/portable-contract.json`. Component fixtures exercise
+a successful check, a failed rule and offline lock replay. Optional `cases`
+assert specific diagnostics or exported facts. The `incompatible` list names
+earlier runtime revisions which must fail to lock without changing the last
+accepted lock. Discovery fixtures map manifest names to the expected
+project detection basis.
+
+The package-contract and stage-host-tests actions use this Rust tool.
+Only the TypeScript and Laravel host suites set `fixture-support` to
+`true` for their v1.3.9 lint, documentation and worklog test helpers.
+These files are staged separately from the pinned CLI under test.
+Set the action input `node` to `'true'` for packages that execute JavaScript.
+The expression-conformance action runs all three languages by default.
+Its native profile (`node: 'false'`) executes the Go and PHP programs.

@@ -4,6 +4,10 @@ inputs:
   host:
     description: Full commit SHA of the host under test
     required: true
+  node:
+    description: Install Node.js for a JavaScript runtime
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
@@ -14,6 +18,7 @@ runs:
         path: .ci/host
         persist-credentials: false
     - uses: actions/setup-node@v7
+      if: inputs.node == 'true'
       with:
         node-version: 24.x
         package-manager-cache: false
@@ -46,11 +51,7 @@ runs:
         export CARGO_TARGET_DIR="$RUNNER_TEMP/lekalo-contract-host"
         cargo build --manifest-path .ci/host/Cargo.toml --locked -p lekalo-cli --bin lekalo
         export LEKALO_BIN="$CARGO_TARGET_DIR/debug/lekalo"
-        if [[ -f test/portable-contract.json ]]; then
-          node --test "$GITHUB_ACTION_PATH/../../../testing/portable-contract.mjs"
-        else
-          node --test test/host-contract.mjs
-        fi
+        cargo run --quiet --locked --manifest-path "$GITHUB_ACTION_PATH/../../../testing/Cargo.toml" -- contract
     - name: Remove the job's AppArmor policy
       if: always() && steps.confinement.outputs.loaded == 'true'
       shell: bash

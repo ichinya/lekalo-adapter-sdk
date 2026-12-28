@@ -47,32 +47,14 @@ fn every_generated_program_executes_the_shared_vectors_identically() {
     let vectors_path = dir.join("vectors.json");
     std::fs::write(&vectors_path, VECTORS).expect("write vectors");
 
-    let available = |tool: &str, probe: &[&str]| {
-        Command::new(tool)
-            .args(probe)
-            .output()
-            .map(|output| output.status.success())
-            .unwrap_or(false)
-    };
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    // `go --version` is not a command; the tool probes with `go version`.
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the shared vectors");
-
+    let include_node = std::env::var("LEKALO_EXPRESSION_NODE").as_deref() != Ok("false");
     let mut executed: Vec<&'static str> = Vec::new();
     for (target, file, tool, args) in [
         ("node", "planner.cjs", "node", vec![]),
         ("php", "planner.php", "php", vec![]),
         ("go", "planner.go", "go", vec!["run".to_owned()]),
     ] {
-        let present = match tool {
-            "node" => node,
-            "php" => php,
-            _ => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if tool == "node" && !include_node {
             continue;
         }
         let program = render_program(std::path::Path::new("."), &attachment, target)

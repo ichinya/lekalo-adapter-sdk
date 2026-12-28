@@ -375,12 +375,11 @@ fn write_program(
     path
 }
 
-fn available(tool: &str, probe: &[&str]) -> bool {
-    Command::new(tool)
-        .args(probe)
-        .output()
-        .map(|output| output.status.success())
-        .unwrap_or(false)
+// TypeScript CI executes all peers. The Go/PHP lanes exercise their
+// native programs even on images that happen to have Node installed.
+fn execute(target: Target) -> bool {
+    !matches!(target, Target::Node)
+        || std::env::var("LEKALO_EXPRESSION_NODE").as_deref() != Ok("false")
 }
 
 /// The consumer-visible outcome one generated target must produce
@@ -597,24 +596,13 @@ fn every_generated_program_refuses_binding_stage_shapes_identically() {
         }
     }
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -795,24 +783,13 @@ fn every_generated_program_refuses_malformed_clocks_identically() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1059,24 +1036,13 @@ fn every_generated_program_refuses_raw_binding_shapes() {
         }
     }
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1184,24 +1150,13 @@ fn every_generated_program_distinguishes_binding_roots_identically() {
         }
     }
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1374,24 +1329,13 @@ fn every_generated_program_refuses_malformed_utf8_bytes() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1490,24 +1434,13 @@ fn every_generated_program_consumes_exactly_one_json_document() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1623,24 +1556,13 @@ fn every_generated_program_enforces_exact_envelope_member_names() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1705,24 +1627,13 @@ fn every_generated_program_refuses_malformed_documents_privately() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -1823,24 +1734,13 @@ fn every_generated_program_refuses_clock_before_unknown_expression() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -2004,24 +1904,13 @@ fn every_generated_program_refuses_non_string_expression_selectors() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -2116,24 +2005,13 @@ fn every_generated_program_treats_prototype_names_as_unknown_expressions() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -2250,24 +2128,13 @@ fn every_generated_program_requires_primitive_string_vector_ids() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
@@ -2387,24 +2254,13 @@ fn every_generated_program_requires_a_vector_object_array() {
     ));
     std::fs::create_dir_all(&dir).expect("temp dir");
 
-    let node = available("node", &["--version"]);
-    let php = available("php", &["--version"]);
-    let go = available("go", &["version"]);
-    assert!(node, "node must be available to execute the probes");
-
     let mut executed = 0usize;
     for (target, tool, args) in [
         (Target::Node, "node", vec![]),
         (Target::Php, "php", vec![]),
         (Target::Go, "go", vec!["run".to_owned()]),
     ] {
-        let present = match target {
-            Target::Node => node,
-            Target::Php => php,
-            Target::Go => go,
-        };
-        if !present {
-            eprintln!("skipping target {target:?}: {tool} is not on this host");
+        if !execute(target) {
             continue;
         }
         let program = write_program(&dir, &attachment, target);
