@@ -184,7 +184,8 @@ exports.run = async function run(config, directory, extra, service) {
       rules_api: ['lekalo/contract-rules/v1']};
     if (bindingApis !== null) result.binding_apis = bindingApis;
   } else if (request.operation === 'target.version' && targetVersions !== null) {
-    if (!request.input || typeof request.input !== 'object' || typeof request.input.version !== 'string' || !request.input.version) {
+    if (!request.input || typeof request.input !== 'object' || Object.keys(request.input).length !== 1 ||
+        typeof request.input.version !== 'string' || !request.input.version) {
       throw Error('target-version');
     }
     result = {version: request.input.version, supported: matchTargetVersion(targetVersions, request.input.version)};
