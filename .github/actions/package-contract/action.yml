@@ -34,7 +34,11 @@ runs:
           sudo apt-get install --yes bubblewrap
         fi
         if ! /usr/bin/bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc /bin/true; then
-          bash .ci/host/.github/ci/bwrap-apparmor.sh load
+          if [[ -f .ci/host/scripts/ci/apparmor.rs ]]; then
+            cargo run --manifest-path .ci/host/scripts/ci/Cargo.toml --locked --bin ci-apparmor -- load
+          else
+            bash .ci/host/.github/ci/bwrap-apparmor.sh load
+          fi
           echo 'loaded=true' >> "$GITHUB_OUTPUT"
         fi
     - name: Verify the Linux namespace backend
@@ -55,4 +59,9 @@ runs:
     - name: Remove the job's AppArmor policy
       if: always() && steps.confinement.outputs.loaded == 'true'
       shell: bash
-      run: bash .ci/host/.github/ci/bwrap-apparmor.sh remove
+      run: |
+        if [[ -f .ci/host/scripts/ci/apparmor.rs ]]; then
+          cargo run --manifest-path .ci/host/scripts/ci/Cargo.toml --locked --bin ci-apparmor -- remove
+        else
+          bash .ci/host/.github/ci/bwrap-apparmor.sh remove
+        fi
