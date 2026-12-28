@@ -70,6 +70,26 @@ const check = (condition, reason, detail) => {
   if (!condition) failures.push({ reason, detail });
 };
 
+// Validate the package forms that cross the host/SDK boundary.
+const runtimeSchema = JSON.parse(read("contracts/external-runtime.schema.v1.json"));
+// Types for conditional properties are declared on the manifest itself.
+const manifest = new ajvModule({ strict: true, strictTypes: false, strictRequired: false }).compile({
+  ...runtimeSchema, $ref: "#/$defs/manifest",
+});
+const common = { schema: "lekalo/package/v1", id: "sample", version: "1.0.0" };
+const asset = { url: "https://example.org/reader", path: "reader", sha256: "sha256:" + "1".repeat(64) };
+const reader = { ...common, kind: "runtime", command: ["$asset"], files: ["README.md"] };
+const policy = { ...common, kind: "rules", files: ["rules.json"], rules: "rules.json" };
+const parent = { id: "base", source: "gh/owner/base#" + "e".repeat(40) };
+for (const [label, input, accepted] of [
+  ["platform asset", { ...reader, assets: { "linux-x64": asset } }, true],
+  ["malformed asset digest", { ...reader, assets: { "linux-x64": { ...asset, sha256: "abc" } } }, false],
+  ["rule dependency", { ...policy, dependencies: [parent] }, true],
+  ["missing dependency source", { ...policy, dependencies: [{ id: "base" }] }, false],
+]) {
+  check(manifest(input) === accepted, "runtime-manifest", label);
+}
+
 // 1. The contract artifacts themselves.
 const compatibilitySchema = JSON.parse(read("contracts/adapter-sdk-compatibility.schema.v0.8.0.json"));
 const generationSchema = JSON.parse(read("contracts/adapter-sdk-generation.schema.v0.8.0.json"));
