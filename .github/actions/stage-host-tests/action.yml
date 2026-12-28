@@ -39,8 +39,6 @@ runs:
         persist-credentials: false
         sparse-checkout-cone-mode: false
         sparse-checkout: |
-          /scripts/lib/ai-lint-contract-gate.mjs
-          /scripts/lib/ci-workflow.mjs
           /scripts/lib/docs-maintenance.mjs
           /scripts/lib/fixture-git.mjs
           /scripts/lib/reference-clock-probe.mjs

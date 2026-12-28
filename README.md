@@ -47,7 +47,8 @@ project detection basis.
 
 The package-contract and stage-host-tests actions use this Rust tool.
 Only the TypeScript and Laravel host suites set `fixture-support` to
-`true` for their v1.3.9 lint, documentation and worklog test helpers.
+`true` for their v1.3.9 documentation, reference project and Worklog helpers.
+Both packages run AI lint through the pinned host's Rust protocol-schema-tool.
 These files are staged separately from the pinned CLI under test.
 Set the action input `node` to `'true'` for packages that execute JavaScript.
 The expression-conformance action runs all three languages by default.
