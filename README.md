@@ -2,7 +2,7 @@
 
 Optional SDKs for independently authored Lekalo adapters. The host does not link this repository or register its implementation languages.
 
-The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,149-vector corpus live here. Their existing `lekalo.target/v1` API and versions are preserved. The newer `lekalo/runtime/v1` contract is pinned in `contracts/external-runtime.schema.v1.json`; legacy `lekalo.target/v1` SDK helpers must not be presented as an implementation of that different protocol. For authoring new `lekalo/runtime/v1` runtimes and services, use the dedicated helpers under [`sdk/runtime-v1/`](sdk/runtime-v1/README.md) or the shared Tree-sitter library under [`runtime/tree-sitter/`](runtime/tree-sitter/README.md).
+The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,149-vector corpus live here. Their existing `lekalo.target/v1` API and versions are preserved. The newer `lekalo/runtime/v1` contract is pinned in `contracts/external-runtime.schema.v1.json`; legacy `lekalo.target/v1` SDK helpers must not be presented as an implementation of that different protocol. For authoring new `lekalo/runtime/v1` runtimes and services, use the dedicated helpers under [`sdk/runtime-v1/`](sdk/runtime-v1/README.md) or the shared Tree-sitter engines for [native Rust executables](sdk/syntax-runtime/README.md) and [WebAssembly packages](runtime/tree-sitter/README.md).
 
 ## Develop and verify
 
@@ -12,6 +12,7 @@ The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,
 - `python3 -B -m unittest discover -s sdk/runtime-v1/python -p 'test_*.py' -v`
 - `php sdk/runtime-v1/php/test.php`
 - `cargo test --locked --manifest-path sdk/rust/Cargo.toml`
+- `cargo test --locked --manifest-path sdk/syntax-runtime/Cargo.toml`
 - `cargo test --manifest-path sdk/runtime-v1/rust/Cargo.toml`
 - `cd sdk/go && go test ./...`
 - `node scripts/test-adapter-sdk-contracts.mjs` requires Ajv 8.20.0 in `LEKALO_AJV_NODE_PATH`.
