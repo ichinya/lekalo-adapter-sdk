@@ -1,4 +1,4 @@
-//! Materialize package-owned files only in the disposable integration host.
+//! Materialize integration test inputs only in the disposable integration host.
 use crate::{read, relative};
 use anyhow::{ensure, Context, Result};
 use serde::Deserialize;
@@ -60,9 +60,9 @@ fn checked(root: &Path, rel: &str) -> Result<PathBuf> {
     Ok(path)
 }
 
-fn register(targets: &[String]) -> Result<()> {
+fn register(host: &Path, targets: &[String]) -> Result<()> {
     for name in ["lekalo-core", "lekalo-cli"] {
-        let path = format!("crates/{name}/Cargo.toml");
+        let path = checked(host, &format!("crates/{name}/Cargo.toml"))?;
         let body = fs::read_to_string(&path)?;
         if !body.lines().any(|l| {
             l.split('#')
@@ -149,7 +149,50 @@ fn install(host: &Path, candidate: &Path, scopes: &[String]) -> Result<()> {
         fs::create_dir_all(target.parent().unwrap())?;
         fs::copy(owned.join(rel), target)?;
     }
-    register(&paths)
+    register(host, &paths)
+}
+
+// Rust integration targets are versioned with the host API they exercise.
+// Several packages have a package_adoption test, so select one tree per run.
+fn host_targets(host: &Path, package: &str) -> Result<()> {
+    ensure!(
+        !package.is_empty()
+            && package
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b)),
+        "invalid package id: {package}"
+    );
+    let prefix = format!("tests/host/{package}/");
+    let tracked = git(host, &["ls-files", "-z", "--", &prefix])?;
+    let mut paths = Vec::new();
+    for item in tracked.split_terminator('\0') {
+        let rel = item
+            .strip_prefix(&prefix)
+            .context("unexpected host test path")?;
+        scope(rel)?;
+        ensure!(
+            rel.starts_with("crates/") && rel.ends_with(".rs"),
+            "unsupported host target: {rel}"
+        );
+        let source = checked(host, item)?;
+        ensure!(source.is_file(), "missing host target: {item}");
+        let target = checked(host, rel)?;
+        if target.exists() {
+            // Older pinned candidates may still supply the same test.
+            ensure!(
+                fs::read(&source)? == fs::read(&target)?,
+                "conflicting host target: {rel}"
+            );
+        } else {
+            fs::create_dir_all(target.parent().unwrap())?;
+            fs::copy(source, target)?;
+        }
+        paths.push(rel.to_owned());
+    }
+    if !paths.is_empty() {
+        register(host, &paths)?;
+    }
+    Ok(())
 }
 
 pub fn run() -> Result<()> {
@@ -167,6 +210,7 @@ pub fn run() -> Result<()> {
     if list.exists() {
         install(&host, &candidate, &read::<Vec<String>>(list)?)?;
     }
+    host_targets(&host, &package.id)?;
     let mut overrides = BTreeMap::from([(package.id, candidate.clone())]);
     let extra = candidate.join("host-test-companions.json");
     if extra.exists() {
@@ -213,7 +257,7 @@ pub fn expressions() -> Result<()> {
         fs::copy(suite.join(format!("{file}.rs")), &target)?;
         targets.push(target);
     }
-    register(&targets)
+    register(&env::current_dir()?, &targets)
 }
 
 #[cfg(test)]
@@ -241,6 +285,38 @@ mod tests {
             assert!(scope(s).is_err());
         }
     }
+    #[test]
+    fn host_selects_only_tracked_targets_for_one_package() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let root = dir.path();
+        git(root, &["init", "-q"])?;
+        for name in ["lekalo-core", "lekalo-cli"] {
+            let path = root.join("crates").join(name);
+            fs::create_dir_all(&path)?;
+            fs::write(path.join("Cargo.toml"), "autotests = false\n")?;
+        }
+        let rel = "crates/lekalo-cli/tests/package_adoption.rs";
+        for package in ["first", "second"] {
+            let source = root.join("tests/host").join(package).join(rel);
+            fs::create_dir_all(source.parent().unwrap())?;
+            fs::write(source, package)?;
+        }
+        git(root, &["add", "-f", "tests/host"])?;
+        fs::write(
+            root.join("tests/host/first/crates/lekalo-cli/tests/local.rs"),
+            "",
+        )?;
+        host_targets(root, "first")?;
+        host_targets(root, "first")?;
+        assert!(!root.join("crates/lekalo-cli/tests/local.rs").exists());
+        let manifest = fs::read_to_string(root.join("crates/lekalo-cli/Cargo.toml"))?;
+        assert_eq!(manifest.matches("[[test]]").count(), 1);
+        assert!(host_targets(root, "second").is_err());
+        assert!(host_targets(root, "../other").is_err());
+        assert_eq!(fs::read_to_string(root.join(rel))?, "first");
+        Ok(())
+    }
+
     #[cfg(unix)]
     #[test]
     fn refuse_parent_links() {

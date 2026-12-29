@@ -46,6 +46,10 @@ accepted lock. Discovery fixtures map manifest names to the expected
 project detection basis.
 
 The package-contract and stage-host-tests actions use this Rust tool.
+The staging step installs the candidate's declared fixtures and selects tracked
+Rust tests and examples from the pinned host's `tests/host/<package-id>/crates/`.
+It registers those tests in the disposable checkout only. A matching file from
+an older candidate must have identical bytes.
 Only the TypeScript and Laravel host suites set `fixture-support` to
 `true` for their v1.3.9 documentation, reference project and Worklog helpers.
 Both packages run AI lint through the pinned host's Rust protocol-schema-tool.
