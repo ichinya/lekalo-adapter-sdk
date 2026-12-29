@@ -1,0 +1,11 @@
+{"name":"apply-writes-exactly-the-plan","value":{"adapterMode":"undeclared-write","case":"apply-writes-exactly-the-plan","expectedTerminal":"extra-write"}}
+{"name":"bounded-stderr-logging","value":{"adapterMode":"stderr-verbose","case":"bounded-stderr-logging","expectedTerminal":"ok"}}
+{"name":"callback-error","value":{"adapterMode":"callback-error","case":"callback-error","expectedTerminal":"operation-error"}}
+{"name":"deadline-termination","value":{"adapterMode":"slow","case":"deadline-termination","expectedTerminal":"timeout"}}
+{"name":"dry-run-must-not-write","value":{"adapterMode":"write-through","case":"dry-run-must-not-write","expectedTerminal":"dry-run-mutation"}}
+{"name":"file-exchange","value":{"adapterMode":"cooperative","case":"file-exchange","adapter":"file-only","expectedTerminal":"ok"}}
+{"name":"fresh-handshake-recovery","value":{"adapterMode":"cooperative","case":"fresh-handshake-recovery","expectedTerminal":"ok"}}
+{"name":"handler-crash","value":{"adapterMode":"handler-crash","case":"handler-crash","expectedTerminal":"process-failure","expectedByLane":{"typescript":"operation-error"}}}
+{"name":"output-overflow","value":{"adapterMode":"oversize","case":"output-overflow","expectedTerminal":"output-limit"}}
+{"name":"stdin-exchange","value":{"adapterMode":"cooperative","case":"stdin-exchange","expectedTerminal":"ok"}}
+{"name":"stdout-pollution","value":{"adapterMode":"stdout-noise","case":"stdout-pollution","expectedTerminal":"response-invalid"}}

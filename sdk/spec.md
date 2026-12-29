@@ -4,7 +4,7 @@ This document is the one decode/build/write contract every SDK language
 implements. The four runtimes are ports of one specification, proven
 equivalent by the shared vector corpus
 (`tests/fixtures/adapter-sdk/`) and the cross-language gate
-(`scripts/test-adapter-sdk-vectors.mjs`), which compares outcomes and
+(`lekalo-sdk vectors`), which compares outcomes and
 canonical bytes for all four codecs.
 
 ## Runtime API (equivalent concepts in all languages)

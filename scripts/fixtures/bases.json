@@ -1,0 +1,850 @@
+{
+  "bind-request": {
+    "ir_path": ".lekalo/ir/planner.json",
+    "operation": "bind",
+    "profile": "default",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-2ea01bacace8f4bb4d1b23df951047ebe5acbdae7a88cda8f62fc722c37d923b",
+    "target": "sdk-reference"
+  },
+  "bind-response": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "bind",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-2ea01bacace8f4bb4d1b23df951047ebe5acbdae7a88cda8f62fc722c37d923b",
+    "result": {
+      "bindings": [
+        {
+          "module": "planner",
+          "profile": "default",
+          "target": "sdk-reference"
+        }
+      ]
+    },
+    "status": "ok"
+  },
+  "clean-request": {
+    "operation": "clean",
+    "plan_id": "plan-593c126782f04bc967b425c4ad7d76c88af59a93aec690651b12fea579118bb3",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-9b5272ac7baa3c5c33da67f543179bf507c445db89d2f5e8649ba9cb12be5ffe"
+  },
+  "clean-response": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      },
+      "plan_id": "plan-593c126782f04bc967b425c4ad7d76c88af59a93aec690651b12fea579118bb3"
+    },
+    "operation": "clean",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-9b5272ac7baa3c5c33da67f543179bf507c445db89d2f5e8649ba9cb12be5ffe",
+    "status": "ok",
+    "writes": [
+      {
+        "action": "delete",
+        "path": ".lekalo/generated/sdk-reference/model.ts"
+      }
+    ]
+  },
+  "describe-request-lint": {
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 600000
+    },
+    "operation": "describe",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.6.4",
+    "request_id": "req-61fca592a879cd624c4f16f8dd2ce298e65563baf5823d19836faaac3e7bbf28"
+  },
+  "describe-request": {
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 600000
+    },
+    "operation": "describe",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-668e93d8b411be39f50c3d2b14f0e4ca67af1e5419351a758ca9fc79f5bb8a86"
+  },
+  "describe-response-constraints": {
+    "capabilities": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      },
+      "capabilities": {
+        "generate.zod": "full",
+        "scan.symbols": "full",
+        "verify.scenarios": "full"
+      },
+      "constraints": {
+        "max_entries": 10000,
+        "max_writes": 4096
+      },
+      "ir_versions": [
+        "0.2.16"
+      ],
+      "operations": [
+        "bind",
+        "clean",
+        "describe",
+        "generate",
+        "plan-clean",
+        "plan-native",
+        "scan",
+        "validate",
+        "verify"
+      ],
+      "progress": true,
+      "protocol_versions": [
+        "0.3.2"
+      ],
+      "read_scopes": [
+        ".lekalo/ir/**",
+        ".lekalo/cache/ir/**"
+      ],
+      "targets": [
+        "sdk-reference"
+      ],
+      "transports": [
+        "stdin",
+        "file"
+      ],
+      "write_scopes": [
+        ".lekalo/generated/sdk-reference/**"
+      ]
+    },
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "describe",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-0e95527f561e2a244576088b32b93fd2e2836c54dd7952b94fdbb7418cd5416c",
+    "status": "ok"
+  },
+  "describe-response-unsorted-operations": {
+    "capabilities": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      },
+      "capabilities": {
+        "generate.zod": "full",
+        "scan.symbols": "full",
+        "verify.scenarios": "full"
+      },
+      "ir_versions": [
+        "0.2.16"
+      ],
+      "operations": [
+        "scan",
+        "describe",
+        "bind",
+        "clean",
+        "generate",
+        "plan-clean",
+        "plan-native",
+        "validate",
+        "verify"
+      ],
+      "progress": true,
+      "protocol_versions": [
+        "0.3.2"
+      ],
+      "read_scopes": [
+        ".lekalo/ir/**",
+        ".lekalo/cache/ir/**"
+      ],
+      "targets": [
+        "sdk-reference"
+      ],
+      "transports": [
+        "stdin",
+        "file"
+      ],
+      "write_scopes": [
+        ".lekalo/generated/sdk-reference/**"
+      ]
+    },
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "describe",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-ba34f16d8ad0147c2b5ef63ec141468f16449760e1cd5f74eaa069b66129132d",
+    "status": "ok"
+  },
+  "describe-response": {
+    "capabilities": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      },
+      "capabilities": {
+        "generate.zod": "full",
+        "scan.symbols": "full",
+        "verify.scenarios": "full"
+      },
+      "ir_versions": [
+        "0.2.16"
+      ],
+      "operations": [
+        "bind",
+        "clean",
+        "describe",
+        "generate",
+        "plan-clean",
+        "plan-native",
+        "scan",
+        "validate",
+        "verify"
+      ],
+      "progress": true,
+      "protocol_versions": [
+        "0.3.2"
+      ],
+      "read_scopes": [
+        ".lekalo/ir/**",
+        ".lekalo/cache/ir/**"
+      ],
+      "targets": [
+        "sdk-reference"
+      ],
+      "transports": [
+        "stdin",
+        "file"
+      ],
+      "write_scopes": [
+        ".lekalo/generated/sdk-reference/**"
+      ]
+    },
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "describe",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-668e93d8b411be39f50c3d2b14f0e4ca67af1e5419351a758ca9fc79f5bb8a86",
+    "status": "ok"
+  },
+  "generate-request-apply": {
+    "dry_run": false,
+    "ir_path": ".lekalo/ir/planner.json",
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 60000
+    },
+    "operation": "generate",
+    "plan_id": "plan-0c96a080ee78a0ea1ff3956a953187348fe0c9bbf0cc9c0ee8140c46ba4c4534",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-43a5dcdc93869e77d9690cfae7e0c57a2f5389be8df5306895bb1ec202ae6efa",
+    "target": "sdk-reference"
+  },
+  "generate-request-dry-run": {
+    "dry_run": true,
+    "ir_path": ".lekalo/ir/planner.json",
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 60000
+    },
+    "operation": "generate",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-c491f7df274887cdd845a8560021a0392cecb99411d1e091f5a4a04af63ccaab",
+    "target": "sdk-reference"
+  },
+  "generate-request-profile": {
+    "dry_run": true,
+    "ir_path": ".lekalo/ir/planner.json",
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 60000
+    },
+    "operation": "generate",
+    "profile": "default",
+    "profile_capabilities": [
+      {
+        "id": "generate.zod",
+        "support": "full"
+      },
+      {
+        "id": "scan.symbols",
+        "support": "full"
+      }
+    ],
+    "profile_digest": "sha256:48b7094b9de6239ad6290479082e93a7b9a6c720155dcabdb448ddb5a784343b",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-78c1baf1d15b4172c612f02edbe37b7e49afaf0f5fb6b08db96666be0387254f",
+    "target": "sdk-reference"
+  },
+  "generate-response-apply": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      },
+      "plan_id": "plan-0c96a080ee78a0ea1ff3956a953187348fe0c9bbf0cc9c0ee8140c46ba4c4534"
+    },
+    "operation": "generate",
+    "progress": [
+      {
+        "state": "done",
+        "step": "compile"
+      },
+      {
+        "state": "done",
+        "step": "emit"
+      }
+    ],
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-43a5dcdc93869e77d9690cfae7e0c57a2f5389be8df5306895bb1ec202ae6efa",
+    "status": "ok",
+    "writes": [
+      {
+        "action": "create",
+        "path": ".lekalo/generated/sdk-reference/model.ts",
+        "sha256": "sha256:6ab3c02e8166a0d8b5ed06ad620c2bc19b5d401e256d661e10324f300db78120"
+      }
+    ]
+  },
+  "generate-response-dry-run": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "generate",
+    "progress": [
+      {
+        "state": "done",
+        "step": "compile"
+      },
+      {
+        "state": "done",
+        "step": "emit"
+      }
+    ],
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-c491f7df274887cdd845a8560021a0392cecb99411d1e091f5a4a04af63ccaab",
+    "status": "ok",
+    "writes": [
+      {
+        "action": "create",
+        "path": ".lekalo/generated/sdk-reference/model.ts",
+        "sha256": "sha256:6ab3c02e8166a0d8b5ed06ad620c2bc19b5d401e256d661e10324f300db78120"
+      }
+    ]
+  },
+  "lint-request": {
+    "lint_request": {
+      "bindings": [
+        {
+          "fingerprint": "sha256:c47b7ae04e53277003a3128a3ac67ef9218a4a1c1b35b4aff097c77dd9265fc7",
+          "kind": "entity",
+          "nativeId": "app-models-user",
+          "path": "src/domain/user.php",
+          "symbol": "user"
+        },
+        {
+          "fingerprint": "sha256:ed4c5f25941ca5946bb0553b276b7b527891e9b3fdccb1bd32d3e51ceb55ab77",
+          "kind": "command",
+          "nativeId": "app-console-inspect",
+          "path": "src/console/inspect.php",
+          "symbol": "inspect"
+        }
+      ],
+      "files": [
+        "src/console/inspect.php",
+        "src/domain/user.php"
+      ],
+      "pins": {
+        "capabilities": {
+          "state": "unknown"
+        },
+        "ir": {
+          "state": "known",
+          "value": "sha256:19ecfd0363af54a077dc1e2d6fec98978ab0cd80e5b28352094b41b85f918a39"
+        },
+        "model": {
+          "state": "known",
+          "value": "sha256:1e80f2ae1e4073f2a53cd4a164cbcbfcb40e20ab11333952a6cb0bba9d66ba42"
+        },
+        "observed": {
+          "state": "unknown"
+        },
+        "profile": {
+          "state": "unknown"
+        },
+        "revision": {
+          "state": "unknown"
+        }
+      },
+      "scope": [
+        "src"
+      ]
+    },
+    "operation": "lint",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.6.4",
+    "request_id": "req-ad1e3e67e725760d78d3703fc07476f777266f64685375826edb80311429c3f3",
+    "target": "sdk-reference"
+  },
+  "lint-response": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "lint",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.6.4",
+    "request_id": "req-ad1e3e67e725760d78d3703fc07476f777266f64685375826edb80311429c3f3",
+    "result": {
+      "lint_evidence": {
+        "coverage": [
+          {
+            "eligible": {
+              "state": "unknown"
+            },
+            "examined": {
+              "state": "known",
+              "value": 2
+            },
+            "limitations": [
+              "no-native-gates"
+            ],
+            "rule": "binding-coverage",
+            "scope": "src",
+            "state": "partial",
+            "target": "sdk-reference"
+          }
+        ],
+        "identity": "dev.lekalo.ai-lint-evidence@0.6.4",
+        "inputManifestDigest": "sha256:2f6f9eb1ef45cdfb73bc1b2c6f954d54acc617336933e6d51affcca7a9afb943",
+        "limitations": [
+          "no-native-gates"
+        ],
+        "locations": [
+          {
+            "column": 1,
+            "end": 12,
+            "endColumn": 3,
+            "endLine": 2,
+            "id": "span-user-model",
+            "line": 1,
+            "source": "src/domain/user.php",
+            "start": 0
+          }
+        ],
+        "pins": {
+          "capabilities": {
+            "state": "unknown"
+          },
+          "ir": {
+            "state": "known",
+            "value": "sha256:8feaaf5cc229aba0d0771df866a2c45465b50678bacc32e4ff22c17089e2e870"
+          },
+          "model": {
+            "state": "known",
+            "value": "sha256:e7b39ff76604ef0ace83fc24cf770e64d2ebf2ad337fb769a7e92c3b216ee04b"
+          },
+          "observed": {
+            "state": "unknown"
+          },
+          "profile": {
+            "state": "unknown"
+          },
+          "revision": {
+            "state": "unknown"
+          }
+        },
+        "producer": {
+          "artifactDigest": "sha256:84fc60316b2ae8b97dd84835765283b70f57802050d0ddec097c066034afceff",
+          "compiler": {
+            "state": "known",
+            "value": "php-8.5.0"
+          },
+          "framework": {
+            "state": "known",
+            "value": "laravel-12"
+          },
+          "id": "sdk-reference-linter",
+          "recipe": "lekalo-reference",
+          "tool": "lekalo-lint",
+          "version": "0.1.0"
+        },
+        "records": [
+          {
+            "activation": [
+              {
+                "confidence": "exact",
+                "guards": [
+                  "is-admin"
+                ],
+                "identity": "app-console-inspect",
+                "locations": [
+                  "src/console/inspect.php"
+                ],
+                "role": "callback"
+              }
+            ],
+            "binding": {
+              "state": "known",
+              "value": true
+            },
+            "candidates": [
+              {
+                "confidence": "high",
+                "currency": "current",
+                "identity": "app-models-user",
+                "origin": "extracted"
+              }
+            ],
+            "claim": "structural",
+            "confidence": "high",
+            "configuration": {
+              "state": "unknown"
+            },
+            "currency": "current",
+            "field": {
+              "state": "unknown"
+            },
+            "guards": [],
+            "id": "record-user-entity",
+            "key": {
+              "state": "unknown"
+            },
+            "kind": "dispatch",
+            "locations": [
+              "src/domain/user.php"
+            ],
+            "mechanism": "direct",
+            "nativeId": "app-models-user",
+            "operation": {
+              "state": "unknown"
+            },
+            "origin": "extracted",
+            "ownership": {
+              "state": "unknown"
+            },
+            "resource": {
+              "state": "unknown"
+            },
+            "semanticSymbol": {
+              "state": "known",
+              "value": "App-Models-User"
+            },
+            "subject": "App-Models-User",
+            "trace": {
+              "state": "unknown"
+            },
+            "value": {
+              "state": "unknown"
+            }
+          }
+        ],
+        "schemaVersion": "lekalo/ai-lint-evidence/v0.6.4",
+        "scope": [
+          "src"
+        ],
+        "sources": [
+          {
+            "bytes": 512,
+            "fingerprint": "sha256:ad4bf5335d132fb6281bb217970ff71801686d7171437f010e1076b6256a01ad",
+            "id": "source-user-model",
+            "path": "src/domain/user.php"
+          }
+        ],
+        "target": "sdk-reference"
+      }
+    },
+    "status": "ok"
+  },
+  "plan-clean-request": {
+    "operation": "plan-clean",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-9730a352347b38047f022368bf5d7d324279508c8a11e55b06dfb20c9b915d46"
+  },
+  "plan-clean-response": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      },
+      "plan_id": "plan-593c126782f04bc967b425c4ad7d76c88af59a93aec690651b12fea579118bb3"
+    },
+    "operation": "plan-clean",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-9730a352347b38047f022368bf5d7d324279508c8a11e55b06dfb20c9b915d46",
+    "status": "ok",
+    "writes": [
+      {
+        "action": "delete",
+        "path": ".lekalo/generated/sdk-reference/model.ts"
+      }
+    ]
+  },
+  "plan-native-request": {
+    "native_request": {
+      "capability_snapshot_digest": "sha256:ddf0346424d3146b4c7c1bb43e955548b02233d4ae60d366a098b46b7b1c4ac1",
+      "changes": {
+        "files": [
+          {
+            "after_digest": "sha256:926004d705e68b7850236c9beef270d7b37dbb9dd89446fa7aa9ee2e416c0da4",
+            "change": "modified",
+            "path": "src/main.ts"
+          },
+          {
+            "change": "added",
+            "path": "src/util.ts"
+          }
+        ],
+        "symbols": [
+          "planner",
+          "util"
+        ]
+      },
+      "execution_policy_ref": {
+        "digest": "sha256:eb5e4bd910bcd1374bdb1de476c1fa3559711d153cacc68e8feacbc23784f3d5"
+      },
+      "input_manifest_digest": "sha256:dd5593dae74429277ab8f24e4218f9eba996725d30173c8e1b1336a1c62bb877",
+      "scan_ref": {
+        "digest": "sha256:fcd0ff1cd7c6375bbba38eaef44407045336e7a936d8eb7c4a27bb7971049f1b"
+      },
+      "tool_catalog_digest": "sha256:3483d40bd297c3fc5f80995412feec2d95f08d7160c05fad4831c643ff367c9d"
+    },
+    "operation": "plan-native",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-082604bfbc092098d49a5a44da8592f531bd01fae32abc558b0f93ecf85af431"
+  },
+  "plan-native-response": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "plan-native",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-082604bfbc092098d49a5a44da8592f531bd01fae32abc558b0f93ecf85af431",
+    "result": {
+      "native_plan": {
+        "commands": 2,
+        "completeness": "complete",
+        "digest": "sha256:814477b98b26ceb866ef0578aa07c5111fc417c3deedc5c8ea44935b9922601e",
+        "kind": "native-plan",
+        "run_eligibility": "runnable"
+      }
+    },
+    "status": "ok"
+  },
+  "scan-request": {
+    "operation": "scan",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-0c9d00fa4fe91e0ae696fb11e2c62c9eba7fce5f45d77031ed4fd6a86d4a0c33",
+    "target": "sdk-reference"
+  },
+  "scan-response-evidence": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "scan",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-2eb0812eb7cbbacfcbd2f674ccfcdd3245fff12611c686fa35f19293fb18619b",
+    "result": {
+      "entries": [
+        {
+          "detail": "planner",
+          "evidence": {
+            "references": [
+              {
+                "confidence": "exact",
+                "role": "read",
+                "target": "lekalo.model.planner.v1"
+              },
+              {
+                "confidence": "high",
+                "role": "create",
+                "target": "lekalo.ir.node.v1"
+              }
+            ],
+            "signature": "sha256:cd6a0713da239c923a2133b5b04c5e6464eadc86c14d3192d7a4103cffab7e21"
+          },
+          "kind": "source",
+          "path": "src/main.ts"
+        }
+      ],
+      "truncated": false
+    },
+    "status": "ok"
+  },
+  "scan-response": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "scan",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-0c9d00fa4fe91e0ae696fb11e2c62c9eba7fce5f45d77031ed4fd6a86d4a0c33",
+    "result": {
+      "entries": [
+        {
+          "kind": "source",
+          "path": "src/main.ts"
+        },
+        {
+          "kind": "source",
+          "path": "src/util.ts"
+        }
+      ],
+      "truncated": false
+    },
+    "status": "ok"
+  },
+  "validate-request": {
+    "ir_path": ".lekalo/ir/planner.json",
+    "operation": "validate",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-8e8195d7460d1a42ba621e5e4d083192e6dfae339bb484ca04e41c500756a878"
+  },
+  "validate-response-findings": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "validate",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-8e8195d7460d1a42ba621e5e4d083192e6dfae339bb484ca04e41c500756a878",
+    "result": {
+      "findings": [],
+      "ok": true
+    },
+    "status": "ok"
+  },
+  "verify-request": {
+    "ir_path": ".lekalo/ir/planner.json",
+    "operation": "verify",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-06bee6faf470c5f447adff90e3e0a916cdf4ff42fb8b89be7403ecd2ee1bece3"
+  },
+  "verify-response-error": {
+    "error": {
+      "class": "invalid",
+      "code": "verify-failed",
+      "detail": [
+        "scenario planning"
+      ],
+      "message": "the verify battery failed"
+    },
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "verify",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-06bee6faf470c5f447adff90e3e0a916cdf4ff42fb8b89be7403ecd2ee1bece3",
+    "status": "error"
+  },
+  "verify-response-findings": {
+    "evidence": {
+      "adapter": {
+        "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+        "id": "sdk-reference",
+        "version": "0.1.0"
+      }
+    },
+    "operation": "verify",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-59d370e0391af5393c6abedee9faf9ebb7faad6fd53382441c466ce5a670299b",
+    "result": {
+      "findings": [
+        {
+          "code": "scenario-missing",
+          "detail": "planner",
+          "path": "src/main.ts"
+        }
+      ],
+      "ok": false
+    },
+    "status": "ok"
+  }
+}

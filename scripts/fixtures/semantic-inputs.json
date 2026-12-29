@@ -1,0 +1,723 @@
+{
+  "plan-native-request": {
+    "operation": "plan-native",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "native_request": {
+      "capability_snapshot_digest": "sha256:ddf0346424d3146b4c7c1bb43e955548b02233d4ae60d366a098b46b7b1c4ac1",
+      "changes": {
+        "files": [
+          {
+            "after_digest": "sha256:926004d705e68b7850236c9beef270d7b37dbb9dd89446fa7aa9ee2e416c0da4",
+            "change": "modified",
+            "path": "src/main.ts"
+          },
+          {
+            "change": "added",
+            "path": "src/util.ts"
+          }
+        ],
+        "symbols": [
+          "planner",
+          "util"
+        ]
+      },
+      "execution_policy_ref": {
+        "digest": "sha256:eb5e4bd910bcd1374bdb1de476c1fa3559711d153cacc68e8feacbc23784f3d5"
+      },
+      "input_manifest_digest": "sha256:dd5593dae74429277ab8f24e4218f9eba996725d30173c8e1b1336a1c62bb877",
+      "scan_ref": {
+        "digest": "sha256:fcd0ff1cd7c6375bbba38eaef44407045336e7a936d8eb7c4a27bb7971049f1b"
+      },
+      "tool_catalog_digest": "sha256:3483d40bd297c3fc5f80995412feec2d95f08d7160c05fad4831c643ff367c9d"
+    },
+    "request_id": "req-082604bfbc092098d49a5a44da8592f531bd01fae32abc558b0f93ecf85af431"
+  },
+  "result": {
+    "native_plan": {
+      "commands": 2,
+      "completeness": "complete",
+      "digest": "sha256:814477b98b26ceb866ef0578aa07c5111fc417c3deedc5c8ea44935b9922601e",
+      "kind": "native-plan",
+      "run_eligibility": "runnable",
+      "packages": 1,
+      "entries": 1
+    }
+  },
+  "result-2": {
+    "native_plan": {
+      "commands": 2,
+      "completeness": "complete",
+      "digest": "sha256:814477b98b26ceb866ef0578aa07c5111fc417c3deedc5c8ea44935b9922601e",
+      "kind": "native-plan",
+      "run_eligibility": "runnable",
+      "packages": 1,
+      "units": 1
+    }
+  },
+  "plan-native-normalized": {
+    "operation": "plan-native",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "native_request": {
+      "capability_snapshot_digest": "sha256:ddf0346424d3146b4c7c1bb43e955548b02233d4ae60d366a098b46b7b1c4ac1",
+      "changes": {
+        "files": [],
+        "symbols": []
+      },
+      "execution_policy_ref": {
+        "digest": "sha256:eb5e4bd910bcd1374bdb1de476c1fa3559711d153cacc68e8feacbc23784f3d5"
+      },
+      "input_manifest_digest": "sha256:dd5593dae74429277ab8f24e4218f9eba996725d30173c8e1b1336a1c62bb877",
+      "scan_ref": {
+        "digest": "sha256:fcd0ff1cd7c6375bbba38eaef44407045336e7a936d8eb7c4a27bb7971049f1b"
+      },
+      "tool_catalog_digest": "sha256:3483d40bd297c3fc5f80995412feec2d95f08d7160c05fad4831c643ff367c9d",
+      "observed_ref": {
+        "digest": "sha256:404367ed6509a937c2925fe7c22514f85ce9b4015efea55f267021b7c918c712"
+      }
+    },
+    "request_id": "req-082604bfbc092098d49a5a44da8592f531bd01fae32abc558b0f93ecf85af431",
+    "limits": {
+      "timeout_ms": 1000,
+      "max_output_bytes": 8388608
+    }
+  },
+  "plan-native-normalized-2": {
+    "operation": "plan-native",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "native_request": {
+      "capability_snapshot_digest": "sha256:ddf0346424d3146b4c7c1bb43e955548b02233d4ae60d366a098b46b7b1c4ac1",
+      "changes": {
+        "files": [
+          {
+            "after_digest": "sha256:926004d705e68b7850236c9beef270d7b37dbb9dd89446fa7aa9ee2e416c0da4",
+            "change": "modified",
+            "path": "src/main.ts",
+            "before_digest": "sha256:23909cd9fb5f53ed7b6771333997924c3496b7bd2df39a111f89b54a4b65d03a"
+          },
+          {
+            "change": "added",
+            "path": "src/util.ts"
+          }
+        ],
+        "symbols": [
+          "planner",
+          "util"
+        ]
+      },
+      "execution_policy_ref": {
+        "digest": "sha256:eb5e4bd910bcd1374bdb1de476c1fa3559711d153cacc68e8feacbc23784f3d5"
+      },
+      "input_manifest_digest": "sha256:dd5593dae74429277ab8f24e4218f9eba996725d30173c8e1b1336a1c62bb877",
+      "scan_ref": {
+        "digest": "sha256:fcd0ff1cd7c6375bbba38eaef44407045336e7a936d8eb7c4a27bb7971049f1b"
+      },
+      "tool_catalog_digest": "sha256:3483d40bd297c3fc5f80995412feec2d95f08d7160c05fad4831c643ff367c9d",
+      "observed_ref": {
+        "digest": "sha256:404367ed6509a937c2925fe7c22514f85ce9b4015efea55f267021b7c918c712"
+      }
+    },
+    "request_id": "req-082604bfbc092098d49a5a44da8592f531bd01fae32abc558b0f93ecf85af431",
+    "limits": {
+      "timeout_ms": 1000,
+      "max_output_bytes": 8388608
+    }
+  },
+  "generate-normalized": {
+    "dry_run": true,
+    "ir_path": ".lekalo/ir/planner.json",
+    "limits": {
+      "timeout_ms": 1000,
+      "max_output_bytes": 8388608
+    },
+    "operation": "generate",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-78c1baf1d15b4172c612f02edbe37b7e49afaf0f5fb6b08db96666be0387254f",
+    "target": "sdk-reference",
+    "profile": "default",
+    "profile_capabilities": [
+      {
+        "id": "generate.zod",
+        "support": "full"
+      },
+      {
+        "id": "scan.symbols",
+        "support": "full"
+      }
+    ],
+    "profile_digest": "sha256:48b7094b9de6239ad6290479082e93a7b9a6c720155dcabdb448ddb5a784343b"
+  },
+  "describe-request": {
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 600000
+    },
+    "operation": "describe",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-5dbe2c61e7fc4929c34ebd7c3092342324cd54296bf14b99f41aa186cea56338"
+  },
+  "capabilities": {
+    "adapter": {
+      "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+      "id": "foreign-adapter",
+      "version": "0.1.0"
+    },
+    "capabilities": {
+      "generate.zod": "full",
+      "scan.symbols": "full",
+      "verify.scenarios": "full"
+    },
+    "ir_versions": [
+      "0.2.16"
+    ],
+    "operations": [
+      "bind",
+      "clean",
+      "describe",
+      "generate",
+      "plan-clean",
+      "plan-native",
+      "scan",
+      "validate",
+      "verify"
+    ],
+    "progress": true,
+    "protocol_versions": [
+      "0.3.2"
+    ],
+    "read_scopes": [
+      ".lekalo/ir/**",
+      ".lekalo/cache/ir/**"
+    ],
+    "targets": [
+      "sdk-reference"
+    ],
+    "transports": [
+      "stdin",
+      "file"
+    ],
+    "write_scopes": [
+      ".lekalo/generated/sdk-reference/**"
+    ]
+  },
+  "capabilities-2": {
+    "adapter": {
+      "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+      "id": "sdk-reference",
+      "version": "0.1.0"
+    },
+    "capabilities": {
+      "generate.zod": "full",
+      "scan.symbols": "full",
+      "verify.scenarios": "full"
+    },
+    "ir_versions": [
+      "0.2.16"
+    ],
+    "operations": [
+      "bind",
+      "clean",
+      "describe",
+      "generate",
+      "plan-clean",
+      "plan-native",
+      "scan",
+      "validate",
+      "verify"
+    ],
+    "progress": true,
+    "protocol_versions": [
+      "0.3.2"
+    ],
+    "read_scopes": [
+      ".lekalo/ir/**",
+      ".lekalo/cache/ir/**"
+    ],
+    "targets": [
+      "sdk-reference"
+    ],
+    "transports": [
+      "stdin",
+      "file"
+    ],
+    "write_scopes": [
+      ".lekalo/generated/sdk-reference/**"
+    ]
+  },
+  "capabilities-3": {
+    "adapter": {
+      "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+      "id": "sdk-reference",
+      "version": "0.1.0"
+    },
+    "capabilities": {
+      "generate.zod": "full",
+      "scan.symbols": "full",
+      "verify.scenarios": "full"
+    },
+    "ir_versions": [
+      "0.2.16"
+    ],
+    "operations": [
+      "scan"
+    ],
+    "progress": true,
+    "protocol_versions": [
+      "0.3.2"
+    ],
+    "read_scopes": [
+      ".lekalo/ir/**",
+      ".lekalo/cache/ir/**"
+    ],
+    "targets": [
+      "sdk-reference"
+    ],
+    "transports": [
+      "stdin",
+      "file"
+    ],
+    "write_scopes": [
+      ".lekalo/generated/sdk-reference/**"
+    ]
+  },
+  "capabilities-4": {
+    "adapter": {
+      "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+      "id": "sdk-reference",
+      "version": "0.1.0"
+    },
+    "capabilities": {
+      "generate.zod": "full",
+      "scan.symbols": "full",
+      "verify.scenarios": "full"
+    },
+    "ir_versions": [
+      "0.2.16"
+    ],
+    "operations": [
+      "bind",
+      "clean",
+      "describe",
+      "generate",
+      "plan-clean",
+      "plan-native",
+      "scan",
+      "validate",
+      "verify"
+    ],
+    "progress": true,
+    "protocol_versions": [
+      "9.9.9"
+    ],
+    "read_scopes": [
+      ".lekalo/ir/**",
+      ".lekalo/cache/ir/**"
+    ],
+    "targets": [
+      "sdk-reference"
+    ],
+    "transports": [
+      "stdin",
+      "file"
+    ],
+    "write_scopes": [
+      ".lekalo/generated/sdk-reference/**"
+    ]
+  },
+  "capabilities-5": {
+    "adapter": {
+      "version": "0.1.0",
+      "id": "sdk-reference",
+      "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713"
+    },
+    "capabilities": {
+      "generate.zod": "full",
+      "scan.symbols": "full",
+      "verify.scenarios": "full"
+    },
+    "ir_versions": [
+      "0.2.16"
+    ],
+    "operations": [
+      "bind",
+      "clean",
+      "describe",
+      "generate",
+      "plan-clean",
+      "plan-native",
+      "scan",
+      "validate",
+      "verify"
+    ],
+    "progress": true,
+    "protocol_versions": [
+      "0.3.2"
+    ],
+    "read_scopes": [
+      ".lekalo/ir/**",
+      ".lekalo/cache/ir/**"
+    ],
+    "targets": [
+      "sdk-reference"
+    ],
+    "transports": [
+      "stdin",
+      "file"
+    ],
+    "write_scopes": [
+      ".lekalo/generated/sdk-reference/**"
+    ]
+  },
+  "generate-request": {
+    "dry_run": false,
+    "ir_path": ".lekalo/ir/planner.json",
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 60000
+    },
+    "operation": "generate",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-43a5dcdc93869e77d9690cfae7e0c57a2f5389be8df5306895bb1ec202ae6efa",
+    "target": "sdk-reference",
+    "plan_id": "plan-0c96a080ee78a0ea1ff3956a953187348fe0c9bbf0cc9c0ee8140c46ba4c4534"
+  },
+  "evidence": {
+    "adapter": {
+      "digest": "sha256:d4c4c500f5c88d2cec32d6d0db66b87a0a60d9baa48a82600402348e40073713",
+      "id": "sdk-reference",
+      "version": "0.1.0"
+    },
+    "plan_id": "plan-0c96a080ee78a0ea1ff3956a953187348fe0c9bbf0cc9c0ee8140c46ba4c4534"
+  },
+  "writes": {
+    "action": "create",
+    "path": ".lekalo/generated/sdk-reference/model.ts",
+    "sha256": "sha256:6ab3c02e8166a0d8b5ed06ad620c2bc19b5d401e256d661e10324f300db78120"
+  },
+  "generate-request-2": {
+    "dry_run": true,
+    "ir_path": ".lekalo/ir/planner.json",
+    "limits": {
+      "max_output_bytes": 8388608,
+      "timeout_ms": 60000
+    },
+    "operation": "generate",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-c491f7df274887cdd845a8560021a0392cecb99411d1e091f5a4a04af63ccaab",
+    "target": "sdk-reference"
+  },
+  "verify-request": {
+    "ir_path": ".lekalo/ir/planner.json",
+    "operation": "verify",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.3.2",
+    "request_id": "req-06bee6faf470c5f447adff90e3e0a916cdf4ff42fb8b89be7403ecd2ee1bece3"
+  },
+  "lint-request": {
+    "lint_request": {
+      "bindings": [
+        {
+          "fingerprint": "sha256:c47b7ae04e53277003a3128a3ac67ef9218a4a1c1b35b4aff097c77dd9265fc7",
+          "kind": "entity",
+          "nativeId": "app-models-user",
+          "path": "src/domain/user.php",
+          "symbol": "user"
+        },
+        {
+          "fingerprint": "sha256:ed4c5f25941ca5946bb0553b276b7b527891e9b3fdccb1bd32d3e51ceb55ab77",
+          "kind": "command",
+          "nativeId": "app-console-inspect",
+          "path": "src/console/inspect.php",
+          "symbol": "inspect"
+        }
+      ],
+      "files": [
+        "src/console/inspect.php",
+        "src/domain/user.php"
+      ],
+      "pins": {
+        "capabilities": {
+          "state": "unknown"
+        },
+        "ir": {
+          "state": "known",
+          "value": "sha256:19ecfd0363af54a077dc1e2d6fec98978ab0cd80e5b28352094b41b85f918a39"
+        },
+        "model": {
+          "state": "known",
+          "value": "sha256:1e80f2ae1e4073f2a53cd4a164cbcbfcb40e20ab11333952a6cb0bba9d66ba42"
+        },
+        "observed": {
+          "state": "unknown"
+        },
+        "profile": {
+          "state": "unknown"
+        },
+        "revision": {
+          "state": "unknown"
+        }
+      },
+      "scope": [
+        "src"
+      ]
+    },
+    "operation": "lint",
+    "project_root": ".",
+    "protocol": "lekalo.target/v1",
+    "protocol_version": "0.6.4",
+    "request_id": "req-ad1e3e67e725760d78d3703fc07476f777266f64685375826edb80311429c3f3",
+    "target": "sdk-reference"
+  },
+  "coverage": {
+    "eligible": {
+      "state": "unknown"
+    },
+    "examined": {
+      "state": "known",
+      "value": 2
+    },
+    "limitations": [
+      "no-native-gates"
+    ],
+    "rule": "binding-coverage",
+    "scope": "src",
+    "state": "partial",
+    "target": "sdk-reference"
+  },
+  "producer": {
+    "artifactDigest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "compiler": {
+      "state": "known",
+      "value": "php-8.5.0"
+    },
+    "framework": {
+      "state": "known",
+      "value": "laravel-12"
+    },
+    "id": "sdk-reference-linter",
+    "recipe": "lekalo-reference",
+    "tool": "lekalo-lint",
+    "version": "0.1.0"
+  },
+  "records": {
+    "activation": [
+      {
+        "confidence": "exact",
+        "guards": [
+          "is-admin"
+        ],
+        "identity": "app-console-inspect",
+        "locations": [
+          "src/console/inspect.php"
+        ],
+        "role": "callback"
+      }
+    ],
+    "binding": {
+      "state": "known",
+      "value": true
+    },
+    "candidates": [
+      {
+        "confidence": "high",
+        "currency": "current",
+        "identity": "app-models-user",
+        "origin": "extracted"
+      }
+    ],
+    "claim": "structural",
+    "confidence": "high",
+    "configuration": {
+      "state": "unknown"
+    },
+    "currency": "current",
+    "field": {
+      "state": "unknown"
+    },
+    "guards": [],
+    "id": "record-user-entity",
+    "key": {
+      "state": "unknown"
+    },
+    "kind": "dispatch",
+    "locations": [
+      "src/domain/user.php"
+    ],
+    "mechanism": "direct",
+    "nativeId": "app-models-user",
+    "operation": {
+      "state": "unknown"
+    },
+    "origin": "extracted",
+    "ownership": {
+      "state": "unknown"
+    },
+    "resource": {
+      "state": "unknown"
+    },
+    "semanticSymbol": {
+      "state": "known",
+      "value": "App\\Models\\User"
+    },
+    "subject": "App\\Models\\User",
+    "trace": {
+      "state": "unknown"
+    },
+    "value": {
+      "state": "unknown"
+    }
+  },
+  "sources": {
+    "bytes": 512,
+    "fingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "id": "source-user-model",
+    "path": "src/domain/user.php"
+  },
+  "pins": {
+    "capabilities": {
+      "state": "unknown"
+    },
+    "ir": {
+      "state": "known",
+      "value": "sha256:19ecfd0363af54a077dc1e2d6fec98978ab0cd80e5b28352094b41b85f918a39"
+    },
+    "model": {
+      "state": "known",
+      "value": "sha256:1e80f2ae1e4073f2a53cd4a164cbcbfcb40e20ab11333952a6cb0bba9d66ba42"
+    },
+    "observed": {
+      "state": "unknown"
+    },
+    "profile": {
+      "state": "unknown"
+    },
+    "revision": {
+      "state": "unknown"
+    }
+  },
+  "pins-2": {
+    "capabilities": {
+      "state": "unknown"
+    },
+    "ir": {
+      "state": "known",
+      "value": "sha256:8feaaf5cc229aba0d0771df866a2c45465b50678bacc32e4ff22c17089e2e870"
+    },
+    "model": {
+      "state": "known",
+      "value": "sha256:e7b39ff76604ef0ace83fc24cf770e64d2ebf2ad337fb769a7e92c3b216ee04b"
+    },
+    "observed": {
+      "state": "unknown"
+    },
+    "profile": {
+      "state": "unknown"
+    },
+    "revision": {
+      "state": "unknown"
+    }
+  },
+  "producer-2": {
+    "artifactDigest": "sha256:84fc60316b2ae8b97dd84835765283b70f57802050d0ddec097c066034afceff",
+    "compiler": {
+      "state": "known",
+      "value": "php-8.5.0"
+    },
+    "framework": {
+      "state": "known",
+      "value": "laravel-12"
+    },
+    "id": "sdk-reference-linter",
+    "recipe": "lekalo-reference",
+    "tool": "lekalo-lint",
+    "version": "0.1.0"
+  },
+  "records-2": {
+    "activation": [
+      {
+        "confidence": "exact",
+        "guards": [
+          "is-admin"
+        ],
+        "identity": "app-console-inspect",
+        "locations": [
+          "src/console/inspect.php"
+        ],
+        "role": "callback"
+      }
+    ],
+    "binding": {
+      "state": "known",
+      "value": true
+    },
+    "candidates": [
+      {
+        "confidence": "high",
+        "currency": "current",
+        "identity": "app-models-user",
+        "origin": "extracted"
+      }
+    ],
+    "claim": "structural",
+    "confidence": "high",
+    "configuration": {
+      "state": "unknown"
+    },
+    "currency": "current",
+    "field": {
+      "state": "unknown"
+    },
+    "guards": [],
+    "id": "record-user-entity",
+    "key": {
+      "state": "unknown"
+    },
+    "kind": "dispatch",
+    "locations": [
+      "src/domain/user.php"
+    ],
+    "mechanism": "direct",
+    "nativeId": "app-models-user",
+    "operation": {
+      "state": "unknown"
+    },
+    "origin": "extracted",
+    "ownership": {
+      "state": "unknown"
+    },
+    "resource": {
+      "state": "unknown"
+    },
+    "semanticSymbol": {
+      "state": "known",
+      "value": "App-Models-User"
+    },
+    "subject": "App-Models-User",
+    "trace": {
+      "state": "unknown"
+    },
+    "value": {
+      "state": "unknown"
+    }
+  },
+  "sources-2": {
+    "bytes": 512,
+    "fingerprint": "sha256:ad4bf5335d132fb6281bb217970ff71801686d7171437f010e1076b6256a01ad",
+    "id": "source-user-model",
+    "path": "src/domain/user.php"
+  }
+}

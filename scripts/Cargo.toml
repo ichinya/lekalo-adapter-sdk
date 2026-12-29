@@ -1,0 +1,21 @@
+[package]
+name = "lekalo-sdk"
+version = "0.8.1"
+edition = "2021"
+rust-version = "1.91"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+boon = "0.6.1"
+hex = "0.4"
+regex = "1"
+roxmltree = "0.21"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha1 = "0.11"
+sha2 = "0.11"
+tempfile = "3"
+wait-timeout = "0.2"

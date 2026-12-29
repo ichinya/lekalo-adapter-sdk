@@ -1,0 +1,17 @@
+{"accept":true,"name":"base-describe","operation":"describe","protocolVersion":"0.3.2"}
+{"accept":true,"name":"lint-era-describe","operation":"describe","protocolVersion":"0.6.4"}
+{"accept":true,"name":"lint-operation","operation":"lint","protocolVersion":"0.6.4"}
+{"accept":false,"name":"old-version-new-operation","operation":"lint","protocolVersion":"0.3.2","reason":"lint-request"}
+{"accept":false,"name":"retired-version","operation":"describe","protocolVersion":"0.3.1","reason":"version"}
+{"accept":false,"name":"future-version","operation":"describe","protocolVersion":"99.0.0","reason":"version"}
+{"accept":false,"name":"major-version","operation":"describe","protocolVersion":"1.0.0","reason":"version"}
+{"accept":false,"name":"foreign-token","operation":"describe","protocolVersion":"0.6.4","reason":"token","token":"lekalo.target/v0"}
+{"accept":false,"name":"plan-native-requires-pairing","operation":"plan-native","protocolVersion":"0.3.2","reason":"native-request"}
+{"accept":false,"name":"unknown-operation","operation":"transpile","protocolVersion":"0.6.4","reason":"operation"}
+{"accept":false,"name":"lint-pin-model-unknown","lintPins":{"model":{"state":"unknown"}},"operation":"lint","protocolVersion":"0.6.4","reason":"lint-pin"}
+{"accept":false,"name":"lint-pin-model-bad-digest","lintPins":{"model":{"state":"known","value":"not-a-digest"}},"operation":"lint","protocolVersion":"0.6.4","reason":"lint-pin"}
+{"accept":false,"name":"lint-pin-ir-unknown","lintPins":{"ir":{"state":"unknown"}},"operation":"lint","protocolVersion":"0.6.4","reason":"lint-pin"}
+{"accept":false,"name":"lint-pin-ir-bad-digest","lintPins":{"ir":{"state":"known","value":"sha256:zzz"}},"operation":"lint","protocolVersion":"0.6.4","reason":"lint-pin"}
+{"accept":false,"name":"lint-pin-observed-bad-digest","lintPins":{"observed":{"state":"known","value":"not-a-digest"}},"operation":"lint","protocolVersion":"0.6.4","reason":"lint-pin"}
+{"accept":true,"limits":{"max_output_bytes":1,"timeout_ms":600000},"name":"output-budget-int-1","operation":"describe","protocolVersion":"0.3.2"}
+{"accept":false,"lexical":["\"max_output_bytes\":1","\"max_output_bytes\":1e6"],"limits":{"max_output_bytes":1,"timeout_ms":600000},"name":"output-budget-float-1","operation":"describe","protocolVersion":"0.3.2","reason":"shape"}

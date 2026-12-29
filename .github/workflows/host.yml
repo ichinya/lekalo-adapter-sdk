@@ -28,19 +28,13 @@ jobs:
       - name: Provision pinned external integration packages
         run: lekalo-external-tool --provision
       - name: Use physical temporary paths for synthetic project fixtures
-        run: |
-          node --input-type=module <<'NODE'
-          import {appendFileSync, realpathSync} from 'node:fs';
-          import {tmpdir} from 'node:os';
-          // The native Windows resolver also expands 8.3 names.
-          const root = realpathSync.native(tmpdir());
-          for (const name of ['TEMP', 'TMP', 'TMPDIR']) {
-            appendFileSync(process.env.GITHUB_ENV, `${name}=${root}\n`);
-          }
-          NODE
+        run: cargo run --quiet --locked --target-dir "$RUNNER_TEMP/lekalo-package-ci" --manifest-path scripts/ci/Cargo.toml --bin ci-platform -- temp-env
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
+          workspaces: |
+            . -> target
+            .ci/candidate/scripts -> .ci/candidate/scripts/target
           shared-key: host-compatibility
           cache-on-failure: false
       - name: Build the pinned host and its selected fixture services
@@ -49,7 +43,17 @@ jobs:
           set -euo pipefail
           lekalo-external-tool --build-services
           cargo build --locked -p lekalo-cli --bins
-          node -e 'const p=require("node:path"), fs=require("node:fs"), ext=process.platform==="win32"?".exe":""; for(const [k,n] of [["LEKALO_BIN","lekalo"],["LEKALO_DEBUG_BIN","lekalo"],["LEKALO_SDK_ORACLE","adapter-sdk-oracle"]]) fs.appendFileSync(process.env.GITHUB_ENV,k+"="+p.resolve("target/debug/"+n+ext)+"\n")'
+          bin="$(cd target/debug && pwd -P)"
+          suffix=""
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            bin="$(cygpath -am "$bin")"
+            suffix=".exe"
+          fi
+          {
+            echo "LEKALO_BIN=$bin/lekalo$suffix"
+            echo "LEKALO_DEBUG_BIN=$bin/lekalo$suffix"
+            echo "LEKALO_SDK_ORACLE=$bin/adapter-sdk-oracle$suffix"
+          } >> "$GITHUB_ENV"
       - name: Provision PHP 8.3 (issue #54, visible setup step, no project install)
         uses: shivammathur/setup-php@v2
         with:
@@ -82,12 +86,6 @@ jobs:
           # The SDK gate creates its Go module in a disposable directory.
           # There is no repository-root dependency file to use as a cache key.
           cache: false
-      - name: Provision exact Ajv 8.20.0 outside the checkout (issues #32, #48)
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/lekalo-ajv-8.20.0" --ignore-scripts --no-audit --no-fund --no-save ajv@8.20.0
-          export NODE_PATH="$RUNNER_TEMP/lekalo-ajv-8.20.0/node_modules"
-          test "$(node -p "require('ajv/package.json').version")" = "8.20.0"
       - name: Provision the Linux process confinement backend
         if: runner.os == 'Linux'
         run: |
@@ -114,7 +112,7 @@ jobs:
         timeout-minutes: 15
         env:
           LEKALO_SDK_VECTOR_TRACE: "1"
-        run: (cd .ci/candidate && node scripts/test-adapter-sdk-vectors.mjs --language all)
+        run: (cd .ci/candidate && cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- vectors --language all)
       - name: Run the adapter-SDK Go unit smoke (issue #106 review r2 #17)
         # The Go SDK ships its own smoke suite beside the vectors runner
         # so `go test ./...` exercises the runtime directly.
@@ -127,8 +125,8 @@ jobs:
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          (cd .ci/candidate && node scripts/test-adapter-sdk-conformance.mjs --language all --profile strict --repeats 3 --timeout-ms 60000)
-          (cd .ci/candidate && node scripts/test-adapter-sdk-packages.mjs --verify)
+          (cd .ci/candidate && cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- conformance --language all --profile strict --repeats 3 --timeout-ms 60000)
+          (cd .ci/candidate && cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- packages --verify)
       - uses: ./.ci/candidate/.github/actions/expression-conformance
       - name: Remove the CI-only AppArmor launcher prerequisite
         if: always() && runner.os == 'Linux'

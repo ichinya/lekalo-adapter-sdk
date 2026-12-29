@@ -1,0 +1,5 @@
+{"name":"canonical-combining-not-normalized-away","value":{"canonical":"{\"e\":\"combining\",\"n\":\"café\"}","name":"canonical-combining-not-normalized-away","value":{"n":"café","e":"combining"}}}
+{"name":"canonical-escapes","value":{"canonical":"{\"t\":\"tab\\t and \\\"quote\\\" and é\"}","name":"canonical-escapes","value":{"t":"tab\t and \"quote\" and é"}}}
+{"name":"canonical-nested-sorting","value":{"canonical":"{\"a\":1,\"b\":{\"y\":[1,2],\"z\":null},\"c\":[{\"q\":\"十\",\"r\":\"£\"}]}","name":"canonical-nested-sorting","value":{"c":[{"r":"£","q":"十"}],"a":1,"b":{"z":null,"y":[1,2]}}}}
+{"name":"canonical-numeric-limits","value":{"canonical":"{\"big\":9007199254740991,\"cap\":1073741824,\"zero\":0}","name":"canonical-numeric-limits","value":{"big":9007199254740991,"cap":1073741824,"zero":0}}}
+{"name":"canonical-unicode-order-preserved","value":{"canonical":"[\"а\",\"б\",\"в\",\"😀\",\"क\"]","name":"canonical-unicode-order-preserved","value":["а","б","в","😀","क"]}}

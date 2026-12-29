@@ -6,7 +6,14 @@ The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,
 
 ## Develop and verify
 
-- `node scripts/generate-adapter-sdk.mjs --check` checks reproducible generation for all four legacy `lekalo.target/v1` packages.
+Run the repository tools from the SDK checkout root with Rust 1.91 or later.
+After `cargo fetch --locked --manifest-path scripts/Cargo.toml`, the pin,
+fixture, generation and schema checks can run with `CARGO_NET_OFFLINE=true`.
+The language runners, host controls and packed consumers use their own toolchains.
+
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- protocol-inputs` verifies the eight pinned host inputs.
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- fixtures --check` checks the [synthetic corpus](scripts/fixtures/README.md) without writing.
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- generate --check` checks reproducible generation for all four legacy `lekalo.target/v1` packages.
 - `node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs sdk/runtime-v1/node/test.mjs`
 - `node sdk/typescript/test/vectors.mjs` runs the TypeScript codec corpus without a host checkout.
 - `python3 -B -m unittest discover -s sdk/runtime-v1/python -p 'test_*.py' -v`
@@ -15,14 +22,14 @@ The Go, PHP, Rust and TypeScript packages, generator, reference templates and 1,
 - `cargo test --locked --manifest-path sdk/syntax-runtime/Cargo.toml`
 - `cargo test --manifest-path sdk/runtime-v1/rust/Cargo.toml`
 - `cd sdk/go && go test ./...`
-- `node scripts/test-adapter-sdk-contracts.mjs` requires Ajv 8.20.0 in `LEKALO_AJV_NODE_PATH`.
-- `node scripts/test-adapter-sdk-packages.mjs --verify --language typescript` verifies a detached packed consumer. `--language all` additionally requires Rust, Go and PHP >=8.3.
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- contracts` validates the schemas offline with Boon, checks all recorded hashes and reruns the generator in check mode.
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- packages --verify --language typescript` verifies a detached packed consumer. `--language all` additionally requires Rust, Go and PHP >=8.3.
 
 Host integration takes independently built executables, never imports host sources or builds a presumed sibling checkout:
 
 ```sh
-LEKALO_BIN=/absolute/path/lekalo LEKALO_SDK_ORACLE=/absolute/path/adapter-sdk-oracle node scripts/test-adapter-sdk-vectors.mjs --language all
-LEKALO_BIN=/absolute/path/lekalo node scripts/test-adapter-sdk-conformance.mjs --language all
+LEKALO_BIN=/absolute/path/lekalo LEKALO_SDK_ORACLE=/absolute/path/adapter-sdk-oracle cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- vectors --language all
+LEKALO_BIN=/absolute/path/lekalo cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- conformance --language all
 ```
 
 `protocol-inputs.lock.json` records the exact host commit and hashes of the public schemas and handwritten test controls. These are reviewed protocol inputs, not runtime implementation dependencies. Update those pins deliberately when adopting a host contract change.

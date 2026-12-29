@@ -19,17 +19,10 @@ jobs:
         with:
           node-version: 24.x
           package-manager-cache: false
-      - run: node scripts/check-protocol-inputs.mjs
-      - run: node scripts/generate-adapter-sdk.mjs --check
       - run: node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs sdk/runtime-v1/node/test.mjs
       - run: node sdk/typescript/test/vectors.mjs
-      - run: node scripts/test-adapter-sdk-packages.mjs --verify --language typescript
-      - name: Verify protocol schemas
-        env:
-          LEKALO_AJV_NODE_PATH: ${{ runner.temp }}/lekalo-ajv/node_modules
-        run: |
-          npm install --prefix "$RUNNER_TEMP/lekalo-ajv" --no-save --ignore-scripts --no-audit --no-fund ajv@8.20.0
-          node scripts/test-adapter-sdk-contracts.mjs
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- packages --verify --language typescript
   python:
     runs-on: ubuntu-latest
     steps:
@@ -46,6 +39,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: |
+            scripts -> scripts/target
             testing -> testing/target
             sdk/rust -> sdk/rust/target
             sdk/expression-provider -> sdk/expression-provider/target
@@ -53,6 +47,14 @@ jobs:
             sdk/syntax-runtime -> sdk/syntax-runtime/target
           shared-key: ci-rust
           cache-on-failure: false
+      - run: cargo fmt --manifest-path scripts/Cargo.toml -- --check
+      - run: cargo clippy --locked --manifest-path scripts/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --locked --manifest-path scripts/Cargo.toml
+      - name: Verify the protocol pins, fixture bytes and generated contracts
+        run: |
+          cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- protocol-inputs
+          cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- fixtures --check
+          cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- contracts
       - run: cargo fmt --manifest-path testing/Cargo.toml -- --check
       - run: cargo clippy --locked --manifest-path testing/Cargo.toml --all-targets -- -D warnings
       - run: cargo test --locked --manifest-path testing/Cargo.toml
