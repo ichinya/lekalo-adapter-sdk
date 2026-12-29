@@ -50,10 +50,11 @@ The staging step installs the candidate's declared fixtures and selects tracked
 Rust tests and examples from the pinned host's `tests/host/<package-id>/crates/`.
 It registers those tests in the disposable checkout only. A matching file from
 an older candidate must have identical bytes.
-Only the TypeScript and Laravel host suites set `fixture-support` to
-`true` for their v1.3.9 documentation, reference project and Worklog helpers.
+The host checkout supplies the contract gates. The candidate package supplies
+its own test helpers in `host-tests/` and declares them in `host-test-paths.json`.
+The TypeScript documentation replay includes its Git and Markdown helpers.
+The Laravel Worklog suite checks the current host contracts and staged PHP tests.
 Both packages run AI lint through the pinned host's Rust protocol-schema-tool.
-These files are staged separately from the pinned CLI under test.
 Set the action input `node` to `'true'` for packages that execute JavaScript.
 The expression-conformance action runs all three languages by default.
 Its native profile (`node: 'false'`) executes the Go and PHP programs.
