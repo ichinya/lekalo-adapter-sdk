@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -29,6 +30,13 @@ function req(operation, input = {}, overrides = {}) {
     ...overrides,
   };
 }
+
+test('runtime versions follow the shared SemVer cases', () => {
+  const cases = JSON.parse(readFileSync(new URL('../semver-cases.json', import.meta.url), 'utf8'));
+  const runtime = version => createRuntime({ id: 'demo', version, check: () => completeResult({}) });
+  for (const version of cases.valid) assert.equal(runtime(version).describe().version, version);
+  for (const version of cases.invalid) assert.throws(() => runtime(version), { code: 'config-version' }, version);
+});
 
 test('describe emits strict default fields and omits binding_apis unless opt-in non-empty', async () => {
   const runtime = createRuntime({
