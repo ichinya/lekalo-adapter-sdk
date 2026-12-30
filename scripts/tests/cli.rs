@@ -1,5 +1,5 @@
-//! Exercise the public commands in a disposable checkout, with no interpreters
-//! on PATH. The byte checks must work even when no outputs exist yet.
+//! Exercise the public commands in a disposable checkout. Only source-policy
+//! needs Git on PATH. The byte checks also run without existing outputs.
 use serde_json::Value;
 use std::{fs, path::Path, process::Command};
 
@@ -16,12 +16,11 @@ fn run(root: &Path, args: &[&str], accepted: bool) -> Value {
                 .unwrap()
                 .join(format!("lekalo-sdk{}", std::env::consts::EXE_SUFFIX))
         });
-    let out = Command::new(binary)
-        .current_dir(root)
-        .env("PATH", root)
-        .args(args)
-        .output()
-        .unwrap();
+    let mut cmd = Command::new(binary);
+    if args != ["source-policy"] {
+        cmd.env("PATH", root);
+    }
+    let out = cmd.current_dir(root).args(args).output().unwrap();
     assert_eq!(
         out.status.code(),
         Some(if accepted { 0 } else { 1 }),
@@ -31,6 +30,63 @@ fn run(root: &Path, args: &[&str], accepted: bool) -> Value {
         serde_json::from_slice(if accepted { &out.stdout } else { &out.stderr }).unwrap();
     assert_eq!(payload["ok"], accepted);
     payload
+}
+
+#[test]
+fn source_policy_checks_tracked_paths_and_node_launchers() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    let git = |args: &[&str]| {
+        assert!(Command::new("git")
+            .current_dir(root)
+            .args(args)
+            .status()
+            .unwrap()
+            .success());
+    };
+    let add = |name: &str, content: &[u8]| {
+        let file = root.join(name);
+        fs::create_dir_all(file.parent().unwrap()).unwrap();
+        fs::write(file, content).unwrap();
+        git(&["add", "--force", "--", name]);
+    };
+    git(&["init", "--quiet"]);
+    run(root, &["source-policy"], false);
+    for path in [
+        "sdk/typescript/src/index.d.ts",
+        "sdk/typescript/package.json",
+        "sdk/templates/typescript/scan/adapter.mjs",
+        "sdk/runtime-v1/node/test.mjs",
+        "runtime/tree-sitter/index.cjs",
+        "tests/tree-sitter-runtime.test.cjs",
+    ] {
+        add(path, b"#!/usr/bin/env node");
+    }
+    add("scripts/src/main.rs", b"#![allow(dead_code)]");
+    add("tests/fixtures/raw.json", &[0xff]);
+    fs::write(root.join("local.js"), "").unwrap();
+    assert_eq!(run(root, &["source-policy"], true)["files"], 8);
+
+    let forbidden = [
+        "scripts/release.MJS",
+        "sdk/typescript-extra/helper.js",
+        "sdk/rust/package.json",
+        "sdk/typescript/node_modules/module/data.json",
+        "tests/fixtures/a file.cts",
+        "tests/tree-sitter-runtime.test.cjs.bak.cjs",
+    ];
+    for path in forbidden {
+        add(path, b"");
+    }
+    add(
+        "tools/runner",
+        b"\xef\xbb\xbf#!/usr/bin/env -S node --test\n",
+    );
+    let error = run(root, &["source-policy"], false);
+    assert_eq!(error["reason"], "source-policy");
+    for path in forbidden.into_iter().chain(["tools/runner"]) {
+        assert!(error["detail"].as_str().unwrap().contains(path), "{error}");
+    }
 }
 
 fn copy(root: &Path, path: &str) {

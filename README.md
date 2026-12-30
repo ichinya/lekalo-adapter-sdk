@@ -11,6 +11,7 @@ After `cargo fetch --locked --manifest-path scripts/Cargo.toml`, the pin,
 fixture, generation and schema checks can run with `CARGO_NET_OFFLINE=true`.
 The language runners, host controls and packed consumers use their own toolchains.
 
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- source-policy` checks Git-tracked JavaScript, TypeScript, Node scripts and package manifests. They belong in `sdk/typescript/`, `sdk/templates/typescript/`, `sdk/runtime-v1/node/` or `runtime/tree-sitter/`. The standalone Tree-sitter test lives at `tests/tree-sitter-runtime.test.cjs`. Keep `node_modules` out of Git everywhere.
 - `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- protocol-inputs` verifies six host schemas and three Rust control sources.
 - `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- fixtures --check` checks the [synthetic corpus](scripts/fixtures/README.md) without writing.
 - `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- generate --check` checks reproducible generation for all four legacy `lekalo.target/v1` packages.

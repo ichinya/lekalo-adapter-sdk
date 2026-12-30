@@ -13,6 +13,7 @@ mod fixtures;
 mod generate;
 mod packages;
 mod process;
+mod source_policy;
 mod vectors;
 
 const LANGS: [&str; 4] = ["rust", "typescript", "go", "php"];
@@ -87,6 +88,7 @@ fn protocol() -> Result<V> {
     Ok(json!({"files":files.len()}))
 }
 const USAGE: &str = "lekalo-sdk <command>
+  source-policy
   protocol-inputs
   fixtures [--check | --write]
   generate --check | --write --language all|rust|typescript|go|php
@@ -100,6 +102,7 @@ fn main() {
     let command = args.first().map_or("", String::as_str);
     let args = args.iter().skip(1).map(String::as_str).collect::<Vec<_>>();
     let (gate, result) = match command {
+        "source-policy" if args.is_empty() => ("source-policy", source_policy::check()),
         "protocol-inputs" if args.is_empty() => ("protocol-inputs", protocol()),
         "generate" => ("adapter-sdk-generate", generate::run(&args)),
         "vectors" => ("adapter-sdk-vectors", vectors::run(&args)),
