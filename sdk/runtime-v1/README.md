@@ -9,7 +9,7 @@ Lightweight, dependency-minimal helpers for authoring external Lekalo runtimes, 
 | PHP | PHP ≥ 8.3 | None (zero-dep) | [`php/runtime_v1.php`](php/runtime_v1.php) |
 | Rust crate | Rust ≥ 1.89 | `serde`, `serde_json` | [`rust/`](rust/) |
 
-For Tree-sitter based syntax runtimes (such as `lekalo-typescript`, `lekalo-go`, `lekalo-rust`), see the shared WebAssembly runtime in [`runtime/tree-sitter/`](../../runtime/tree-sitter/README.md).
+For Tree-sitter syntax runtimes, `lekalo-typescript` uses the [WebAssembly engine](../../runtime/tree-sitter/README.md), `lekalo-rust` uses the [native Rust engine](../syntax-runtime/README.md) and `lekalo-go` uses Go bindings for Tree-sitter.
 
 ## Wire contract & framing
 

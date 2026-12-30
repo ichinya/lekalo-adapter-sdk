@@ -1,0 +1,25 @@
+[package]
+name = "lekalo-fake-adapter"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.91"
+publish = false
+
+# Compile only the two pinned host controls, independently of all SDKs.
+# Keep serde_json's default key order for canonical wire and plan bytes.
+[workspace]
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "lekalo-fake-adapter"
+path = "main.rs"
+
+[[bin]]
+name = "file-only-adapter"
+path = "file-only.rs"
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.11"

@@ -187,7 +187,9 @@ fn lifecycle(lanes: &[Lane], tmp: &Path) -> Result<V> {
         .map(|name| document(&format!("{CORPUS}/lifecycle/{name}")))
         .collect::<Result<Vec<_>>>()?;
     let (mut pairs, mut hostile, mut file) = (0, 0, 0);
-    let control = ("control", control());
+    let controls = tmp.join("controls");
+    let control = ("control", control(&controls)?);
+    let file_only = file_control(&controls)?;
     for (lang, argv) in lanes.iter().chain([&control]) {
         for recipe in &recipes {
             let case = string(&recipe["case"])?;
@@ -197,10 +199,7 @@ fn lifecycle(lanes: &[Lane], tmp: &Path) -> Result<V> {
                 if *lang != "control" {
                     continue;
                 }
-                cmd = args(&[
-                    "node",
-                    "tests/fixtures/target-protocol/file-only-adapter.mjs",
-                ]);
+                cmd.clone_from(&file_only);
                 file += 1;
                 "default"
             } else {
@@ -241,10 +240,10 @@ fn lifecycle(lanes: &[Lane], tmp: &Path) -> Result<V> {
         file == 1 && pairs == expected && hostile == injected * count,
         "lifecycle-accounting: {pairs}/{expected}"
     );
-    let missing = vec![
-        "node".into(),
-        tmp.join("missing.mjs").to_string_lossy().into_owned(),
-    ];
+    let missing = [tmp
+        .join(format!("missing{}", env::consts::EXE_SUFFIX))
+        .to_string_lossy()
+        .into_owned()];
     // Discovery can reject an absent source before a report exists.
     // Only this deliberate negative control may use the host diagnostic.
     let absent = battery(&missing, "strict", "json", 1, 5000)?;

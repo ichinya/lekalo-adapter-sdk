@@ -1,4 +1,6 @@
-The Go, Rust and TypeScript runtime packages mount this library by immutable Git revision. The JavaScript and WebAssembly parser engine and its MIT license are from the npm distribution of web-tree-sitter 0.25.10. Individual language packages own their grammars and declaration queries. The module reads only the content supplied by the host and returns partial if parsing or collection fails.
+The TypeScript runtime mounts this library by immutable Git revision. The JavaScript and WebAssembly parser engine and its MIT license are from the npm distribution of web-tree-sitter 0.25.10. Individual language packages own their grammars and declaration queries. The module reads only the content supplied by the host and returns partial if parsing or collection fails.
+
+The Rust runtime uses the [native syntax engine](../../sdk/syntax-runtime/README.md). The Go runtime uses Go bindings for Tree-sitter. Neither requires Node.js.
 
 A package can also expose service operations from its existing entry point. Pass a fourth argument to `run(config, directory, extra, service)` with an `operations` array of unique names and a `handle(operation, input)` function. The runtime advertises those names after `check` in its `describe` response and awaits the handler's result for each declared operation. The library owns `describe` and `check`. Packages using the original three arguments continue to advertise only `check`.
 

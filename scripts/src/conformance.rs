@@ -94,7 +94,8 @@ pub fn run(opts: &[&str]) -> Result<V> {
     for lang in &langs {
         refs.push((format!("{lang}-reference"), template(lang, "reference")?));
     }
-    refs.push(("control".into(), control()));
+    let control = control(&target.path().join("controls"))?;
+    refs.push(("control".into(), control.clone()));
     let mut patterns = vec![];
     for (label, cmd) in &refs {
         let report = run(cmd, "strict").with_context(|| format!("strict-run-failed: {label}"))?;
@@ -133,24 +134,22 @@ pub fn run(opts: &[&str]) -> Result<V> {
             examples.push(label);
         }
     }
-    if langs.contains(&"typescript") {
-        junit(success(&battery(
-            &refs[0].1, "strict", "junit", repeats, timeout,
-        )?)?)?;
-        let mut crash = control();
-        crash.extend(args(&["--lekalo-fault", "crash"]));
-        let out = battery(&crash, "default", "json", 1, timeout)?;
-        let failure = parse_report(&out)?;
-        ensure!(
-            failure["verdict"] == "process"
-                && list(&failure["checks"])?
-                    .iter()
-                    .any(|c| c["id"] == "describe.handshake"
-                        && c["state"] == "fail"
-                        && c["detail"] == "crash"),
-            "hostile-parity: crash did not fail as expected"
-        );
-    }
+    junit(success(&battery(
+        &refs[0].1, "strict", "junit", repeats, timeout,
+    )?)?)?;
+    let mut crash = control;
+    crash.extend(args(&["--lekalo-fault", "crash"]));
+    let out = battery(&crash, "default", "json", 1, timeout)?;
+    let failure = parse_report(&out)?;
+    ensure!(
+        failure["verdict"] == "process"
+            && list(&failure["checks"])?
+                .iter()
+                .any(|c| c["id"] == "describe.handshake"
+                    && c["state"] == "fail"
+                    && c["detail"] == "crash"),
+        "hostile-parity: crash did not fail as expected"
+    );
     Ok(
         json!({"languages":langs,"profile":profile,"repeats":repeats,"timeoutMs":timeout,"strict":strict,"examples":examples}),
     )

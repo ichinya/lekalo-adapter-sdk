@@ -11,7 +11,7 @@ After `cargo fetch --locked --manifest-path scripts/Cargo.toml`, the pin,
 fixture, generation and schema checks can run with `CARGO_NET_OFFLINE=true`.
 The language runners, host controls and packed consumers use their own toolchains.
 
-- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- protocol-inputs` verifies the eight pinned host inputs.
+- `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- protocol-inputs` verifies six host schemas and three Rust control sources.
 - `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- fixtures --check` checks the [synthetic corpus](scripts/fixtures/README.md) without writing.
 - `cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- generate --check` checks reproducible generation for all four legacy `lekalo.target/v1` packages.
 - `node --test sdk/typescript/test/stream.mjs sdk/typescript/test/conformance.mjs tests/tree-sitter-runtime.test.cjs sdk/runtime-v1/node/test.mjs`
@@ -32,7 +32,9 @@ LEKALO_BIN=/absolute/path/lekalo LEKALO_SDK_ORACLE=/absolute/path/adapter-sdk-or
 LEKALO_BIN=/absolute/path/lekalo cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- conformance --language all
 ```
 
-`protocol-inputs.lock.json` records the exact host commit and hashes of the public schemas and handwritten test controls. These are reviewed protocol inputs, not runtime implementation dependencies. Update those pins deliberately when adopting a host contract change.
+`protocol-inputs.lock.json` records the exact host commit and hashes of the public schemas and handwritten test controls. Update those pins deliberately when adopting a host contract change.
+
+`vectors` and `conformance` build the [Rust controls](tests/fixtures/target-protocol/fake-adapter/) in temporary directories using the fixture's own Cargo lockfile. The controls link neither the SDKs nor the host. For offline runs, also fetch the fixture dependencies with `cargo fetch --locked --manifest-path tests/fixtures/target-protocol/fake-adapter/Cargo.toml` and provision the selected language tools. Only the TypeScript lane of these commands requires Node.js.
 
 See [SDK guide](sdk/README.md), [specification](sdk/spec.md) and [generation inputs](sdk/schema-inputs.json).
 

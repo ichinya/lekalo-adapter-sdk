@@ -25,11 +25,13 @@ Four optional, independently packaged SDKs over the canonical
 | `lekalo/adapter-sdk-php` | PHP 8.3+ | [`sdk/php`](php/) |
 
 SDK adoption never affects executable eligibility, host policy, protocol
-semantics, or conformance verdicts. A standalone executable that speaks
-the protocol stays fully compatible — the dependency-free fake adapter
-([`tests/fixtures/target-protocol/fake-adapter.mjs`](../tests/fixtures/target-protocol/fake-adapter.mjs))
-is the independently maintained control and passes the same strict host
-battery the SDK references pass.
+semantics, or conformance verdicts. The standalone
+[Rust control](../tests/fixtures/target-protocol/fake-adapter/main.rs)
+implements the wire protocol independently and passes the same strict host
+battery as the SDK references. The
+[file transport control](../tests/fixtures/target-protocol/fake-adapter/file-only.rs)
+checks that the host sends the handshake over stdin and later requests
+through `--lekalo-request-file`.
 
 ## Layout
 
