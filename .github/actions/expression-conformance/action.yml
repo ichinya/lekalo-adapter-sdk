@@ -1,8 +1,18 @@
 name: Verify expression renderer parity
 description: Execute the candidate renderer and pinned peer renderers on the shared vector corpus
+inputs:
+  node:
+    description: Include the Node.js executable in the cross-language probes
+    default: 'true'
+    required: false
 runs:
   using: composite
   steps:
+    - uses: actions/setup-node@v7
+      if: inputs.node == 'true'
+      with:
+        node-version: 24.x
+        package-manager-cache: false
     - uses: actions/setup-go@v7
       with:
         go-version: '1.25'
@@ -12,34 +22,14 @@ runs:
         php-version: '8.3'
         tools: none
     - name: Execute the reference vectors and document-boundary probes
+      env:
+        LEKALO_EXPRESSION_NODE: ${{ inputs.node }}
       shell: bash
       run: |
         set -euo pipefail
         go version
         php --version
-        node --version
-        suite="$GITHUB_ACTION_PATH/../../../testing/expression-conformance"
-        cp "$suite/projection.rs" crates/lekalo-core/tests/renderer_projection.rs
-        cp "$suite/programs.rs" crates/lekalo-core/tests/renderer_programs.rs
-        cp "$suite/cli.rs" crates/lekalo-cli/tests/renderer_cli.rs
-        node --input-type=module <<'NODE'
-        import {appendFileSync, readFileSync} from 'node:fs';
-        for (const [crateDir, tests] of [
-          ['crates/lekalo-core', ['renderer_projection', 'renderer_programs']],
-          ['crates/lekalo-cli', ['renderer_cli']],
-        ]) {
-          const cargoPath = `${crateDir}/Cargo.toml`;
-          const cargoToml = readFileSync(cargoPath, 'utf8');
-          if (!/^\s*autotests\s*=\s*false\b/m.test(cargoToml)) continue;
-          let extra = '';
-          for (const name of tests) {
-            const relPath = `tests/${name}.rs`;
-            if (!cargoToml.includes(`path = "${relPath}"`)) {
-              extra += `\n[[test]]\nname = "${name}"\npath = "${relPath}"\n`;
-            }
-          }
-          if (extra) appendFileSync(cargoPath, extra);
-        }
-        NODE
+        if [[ "$LEKALO_EXPRESSION_NODE" == true ]]; then node --version; fi
+        cargo run --quiet --locked --target-dir "$RUNNER_TEMP/lekalo-package-ci" --manifest-path "$GITHUB_ACTION_PATH/../../../testing/Cargo.toml" -- expressions
         cargo test --locked -p lekalo-core --test renderer_projection --test renderer_programs
         cargo test --locked -p lekalo-cli --test renderer_cli

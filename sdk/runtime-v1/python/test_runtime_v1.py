@@ -41,6 +41,18 @@ def make_req(operation: str, payload: dict | None = None, **overrides: object) -
 
 
 class RuntimeV1PythonTest(unittest.TestCase):
+    def test_runtime_versions_follow_the_shared_semver_cases(self) -> None:
+        with open(os.path.join(os.path.dirname(__file__), "..", "semver-cases.json"), encoding="utf-8") as f:
+            cases = json.load(f)
+        for version in cases["valid"]:
+            with self.subTest(version=version):
+                runtime = Runtime(id="demo", version=version, check=lambda _: complete_result({}))
+                self.assertEqual(runtime.describe()["version"], version)
+        for version in cases["invalid"]:
+            with self.subTest(version=version), self.assertRaises(RuntimeProtocolError) as err:
+                Runtime(id="demo", version=version, check=lambda _: complete_result({}))
+            self.assertEqual(err.exception.code, "config-version")
+
     def test_describe_default_and_opt_in_binding_apis(self) -> None:
         rt = Runtime(
             id="example-py",

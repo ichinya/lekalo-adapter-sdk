@@ -25,11 +25,13 @@ Four optional, independently packaged SDKs over the canonical
 | `lekalo/adapter-sdk-php` | PHP 8.3+ | [`sdk/php`](php/) |
 
 SDK adoption never affects executable eligibility, host policy, protocol
-semantics, or conformance verdicts. A standalone executable that speaks
-the protocol stays fully compatible — the dependency-free fake adapter
-([`tests/fixtures/target-protocol/fake-adapter.mjs`](../tests/fixtures/target-protocol/fake-adapter.mjs))
-is the independently maintained control and passes the same strict host
-battery the SDK references pass.
+semantics, or conformance verdicts. The standalone
+[Rust control](../tests/fixtures/target-protocol/fake-adapter/main.rs)
+implements the wire protocol independently and passes the same strict host
+battery as the SDK references. The
+[file transport control](../tests/fixtures/target-protocol/fake-adapter/file-only.rs)
+checks that the host sends the handshake over stdin and later requests
+through `--lekalo-request-file`.
 
 ## Layout
 
@@ -43,7 +45,7 @@ battery the SDK references pass.
 - `<language>/compatibility.json` — the emitted descriptor validated by
   `contracts/adapter-sdk-compatibility.schema.v0.8.0.json`.
 - `<language>/generation.json` — the reproducibility record validated by
-  `contracts/adapter-sdk-generation.schema.v0.8.0.json`.
+  `contracts/adapter-sdk-generation.schema.v0.8.1.json`.
 - `templates/<language>/{reference,scan,generate,verify}/` — minimal
   public-author projects; the reference implements the complete strict
   base surface, the examples are capability-limited.
@@ -52,19 +54,26 @@ battery the SDK references pass.
 
 ## Commands
 
-```text
-node scripts/generate-adapter-sdk.mjs --check
-node scripts/generate-adapter-sdk.mjs --write --language all
-node scripts/test-adapter-sdk-contracts.mjs
-node scripts/test-adapter-sdk-vectors.mjs --language all
-node scripts/test-adapter-sdk-conformance.mjs --language rust --profile strict --repeats 3 --timeout-ms 60000
-node scripts/test-adapter-sdk-packages.mjs --verify
+Run from the checkout root. The generation record uses the SDK-owned 0.8.1
+schema to identify the Rust generator, its entry point and locked dependencies.
+The original host schema 0.8.0 stays pinned for historical records. The
+compatibility descriptor and target protocol versions are unchanged.
+
+```sh
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- protocol-inputs
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- fixtures --check
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- generate --check
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- generate --write --language all
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- contracts
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- vectors --language all
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- conformance --language rust --profile strict --repeats 3 --timeout-ms 60000
+cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- packages --verify
 ```
 
-`--write` is an explicit development-only generator action bounded to
-the generated SDK files and their records; CI permits only `--check`.
-No generator, SDK runtime, harness, or adapter operation downloads
-dependencies, phones home, installs runtimes, or updates templates.
+The generator writes only with `generate --write --language …`.
+Run `fixtures --write` separately when reviewing changes to the
+[corpus recipes](../scripts/fixtures/README.md). CI checks both sets of files
+without rewriting them. For the host paths see the [root guide](../README.md).
 
 ## Boundaries
 

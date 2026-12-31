@@ -105,9 +105,11 @@ test('target_versions advertises target.version and evaluates token lists and se
   assert.equal(duplicateOp.status, 1);
   assert.equal(duplicateOp.stderr, 'service-operation');
 
-  const badInput = invoke('target.version', {}, undefined, listConfig);
-  assert.equal(badInput.status, 1);
-  assert.equal(badInput.stderr, 'target-version');
+  for (const input of [{}, {version: ''}, {version: 2024}, {version: '2024', extra: true}]) {
+    const badInput = invoke('target.version', input, undefined, listConfig);
+    assert.equal(badInput.status, 1);
+    assert.equal(badInput.stderr, 'target-version');
+  }
 
   for (const invalid of [[], {}, {min: '5.9', max: '5.0'}, {min: 'bad'}, {extra: '1.0'}]) {
     const proc = invoke('describe', {}, undefined, {target_versions: invalid});

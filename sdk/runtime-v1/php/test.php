@@ -8,6 +8,7 @@ use Lekalo\RuntimeV1\RuntimeProtocolError;
 use function Lekalo\RuntimeV1\complete_result;
 use function Lekalo\RuntimeV1\is_valid_request_id;
 use function Lekalo\RuntimeV1\is_valid_token;
+use function Lekalo\RuntimeV1\is_valid_semver;
 use function Lekalo\RuntimeV1\matches_php_runtime;
 use function Lekalo\RuntimeV1\partial_result;
 use function Lekalo\RuntimeV1\serve_runtime;
@@ -49,6 +50,14 @@ function encode_req(string $operation, array|stdClass $input = [], array $overri
     ], $overrides);
     return json_encode($req, JSON_THROW_ON_ERROR);
 }
+
+$cases = json_decode(file_get_contents(__DIR__ . '/../semver-cases.json'), true, flags: JSON_THROW_ON_ERROR);
+foreach (['valid' => true, 'invalid' => false] as $group => $expected) {
+    foreach ($cases[$group] as $version) {
+        assert_eq(is_valid_semver($version), $expected, "SemVer $version");
+    }
+}
+++$passed;
 
 // 1. Describe emits strict default fields and omits binding_apis unless opt-in non-empty.
 $rt = new Runtime([

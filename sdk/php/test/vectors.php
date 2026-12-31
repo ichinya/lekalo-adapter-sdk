@@ -1,6 +1,6 @@
 <?php
 // PHP codec runner for the shared adapter-SDK vector corpus (issue
-// #106). Executed by `scripts/test-adapter-sdk-vectors.mjs`; it proves
+// #106). Executed by `lekalo-sdk vectors`; it proves
 // this language's runtime against every corpus family and prints one
 // JSON verdict line. No network; no side effects beyond stdout.
 

@@ -1,14 +1,15 @@
 {
   "repository": "https://github.com/ichinya/lekalo",
-  "commit": "032016b83dd20b0966511e0dff03b2bd4ad99b95",
+  "commit": "806db45f04470cc8069e4a63722e4d9869f60982",
   "files": {
     "contracts/target-protocol.schema.v0.3.2.json": "sha256:8af325a150a64c04ab8cbe4838e039e3026e46ebbea8a0385c80153b8935825f",
     "contracts/target-protocol.schema.v0.6.4.json": "sha256:40a169699324b537d7a9cbdf199f69201fb90db65c31deab49797cd7a4c5fcce",
     "contracts/diagnostic-registry.v0.6.4.json": "sha256:323d4614eef262b5d4a3a0afaab9e07a4921a7c409bb3f64d16c93060ff71e9f",
     "contracts/adapter-sdk-compatibility.schema.v0.8.0.json": "sha256:39ba04f421bcb5cb60fe0658cce49b6f818668d9cb47a299bfbdd7c38c3b36b9",
     "contracts/adapter-sdk-generation.schema.v0.8.0.json": "sha256:580a619218e880daea75a8da679612d6472aaca6c8af8f66072d026f935afdb4",
-    "contracts/external-runtime.schema.v1.json": "sha256:7a880353da488183fda66d81b71461aaadc9cb8138a39602e738588929382e70",
-    "tests/fixtures/target-protocol/fake-adapter.mjs": "sha256:a787422a0031fb4083a96476129c4344e15dec2f115da86bef2c86595887864b",
-    "tests/fixtures/target-protocol/file-only-adapter.mjs": "sha256:2f94a30dbba6858d883c8b2092b8f4916026ea31978a0c0f478e600ef65d1d88"
+    "contracts/external-runtime.schema.v1.json": "sha256:0e17dcfd02c7b71323357205ac449234d30664e7878a860e4a1dbaef0197d96f",
+    "tests/fixtures/target-protocol/fake-adapter/lib.rs": "sha256:f079078fafe497e2668c77d25eaf76d2ab7f62dce12490380c521c8d6656daf7",
+    "tests/fixtures/target-protocol/fake-adapter/main.rs": "sha256:0f257275eff0eb09830dfaf213852ee1683184e2e0d114a066ab4913f9e834b7",
+    "tests/fixtures/target-protocol/fake-adapter/file-only.rs": "sha256:817b6f0fbe2fec199666c74410453f740cb8b13bc057e081a27e54e58274f398"
   }
 }

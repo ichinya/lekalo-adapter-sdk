@@ -12,64 +12,77 @@ env:
   CARGO_PROFILE_TEST_DEBUG: '0'
 jobs:
   compatibility:
-    # Keep historical check names for existing branch protection; the forward
-    # lanes have separate names and cannot mask a failed backwards lane.
-    name: ${{ matrix.host.version == '1.3.3' && format('compatibility ({0})', matrix.os) || format('compatibility ({0}, host {1})', matrix.os, matrix.host.version) }}
-    # The release workflow successfully used macos-15 (ARM64). Pin the image
-    # instead of following the latest OS alias; runner acquisition is still
-    # subject to GitHub capacity and failures must remain visible.
-    runs-on: ${{ matrix.os == 'macos-latest' && 'macos-15' || matrix.os }}
+    name: ${{ matrix.cli.label == 'native' && format('compatibility ({0})', matrix.os) || format('compatibility ({0}, host {1})', matrix.os, matrix.cli.label) }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-26.04, windows-latest, macos-latest]
-        host:
-          - version: '1.3.3'
+        cli:
+          - label: native
+            version: '1.3.9'
+            source: .
+            commit: 806db45f04470cc8069e4a63722e4d9869f60982
+          - label: '1.3.3'
+            version: '1.3.3'
+            source: .ci/release
             commit: aad157638c0575e1dcea0da0bd13dffe0f1835d2
-          - version: '1.3.9'
+          - label: '1.3.9'
+            version: '1.3.9'
+            source: .ci/release
             commit: aa36ac2a29ac4307f4190bed9f74dc66ed9a7e3e
     defaults:
       run:
         shell: bash
     steps:
-      - uses: ichinya/lekalo-adapter-sdk/.github/actions/stage-host-tests@ebe6ce17bd948d52850fb1a600e07a1ddbee7062
+      - uses: ichinya/lekalo-adapter-sdk/.github/actions/stage-host-tests@7763f4e57da0ecb553bc9226d34394155cfff5bb
         with:
-          host: ${{ matrix.host.commit }}
-      - name: Verify the selected host checkout
-        env:
-          EXPECTED_HOST_COMMIT: ${{ matrix.host.commit }}
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$EXPECTED_HOST_COMMIT"
-          git log --format='%H %s' -1
+          host: 806db45f04470cc8069e4a63722e4d9869f60982
+          node: 'true'
+      # The release tags predate the native fixture tools. Keep these tools
+      # on the staging host and build the CLI and oracle from the selected tag.
+      - uses: actions/checkout@v7
+        if: matrix.cli.label != 'native'
+        with:
+          repository: ichinya/lekalo
+          ref: ${{ matrix.cli.commit }}
+          path: .ci/release
+          persist-credentials: false
       - name: Provision pinned external integration packages
-        run: node scripts/external-tool.mjs --provision
+        run: lekalo-external-tool --provision
       - name: Use physical temporary paths for synthetic project fixtures
-        run: |
-          node --input-type=module <<'NODE'
-          import {appendFileSync, realpathSync} from 'node:fs';
-          import {tmpdir} from 'node:os';
-          // The native Windows resolver also expands 8.3 names.
-          const root = realpathSync.native(tmpdir());
-          for (const name of ['TEMP', 'TMP', 'TMPDIR']) {
-            appendFileSync(process.env.GITHUB_ENV, `${name}=${root}\n`);
-          }
-          NODE
+        run: cargo run --quiet --locked --target-dir "$RUNNER_TEMP/lekalo-package-ci" --manifest-path scripts/ci/Cargo.toml --bin ci-platform -- temp-env
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          shared-key: host-compatibility-${{ matrix.host.version }}
+          workspaces: |
+            . -> target
+            .ci/candidate/scripts -> .ci/candidate/scripts/target
+          shared-key: host-compatibility-${{ matrix.cli.label }}
           cache-on-failure: false
-      - name: Build the pinned host and its selected fixture services
+      - name: Build the selected CLI, oracle and fixture services
         shell: bash
         env:
-          EXPECTED_HOST_VERSION: ${{ matrix.host.version }}
+          CLI_SOURCE: ${{ matrix.cli.source }}
+          CLI_COMMIT: ${{ matrix.cli.commit }}
+          CLI_VERSION: ${{ matrix.cli.version }}
         run: |
           set -euo pipefail
-          node scripts/external-tool.mjs --build-services
-          cargo build --locked -p lekalo-cli --bins
-          node -e 'const p=require("node:path"), {execFileSync}=require("node:child_process"), ext=process.platform==="win32"?".exe":""; const version=execFileSync(p.resolve("target/debug/lekalo"+ext), ["--version"], {encoding:"utf8"}).trim(); console.log(version); if (version !== "lekalo " + process.env.EXPECTED_HOST_VERSION) process.exit(1)'
-          node -e 'const p=require("node:path"), fs=require("node:fs"), ext=process.platform==="win32"?".exe":""; for(const [k,n] of [["LEKALO_BIN","lekalo"],["LEKALO_DEBUG_BIN","lekalo"],["LEKALO_SDK_ORACLE","adapter-sdk-oracle"]]) fs.appendFileSync(process.env.GITHUB_ENV,k+"="+p.resolve("target/debug/"+n+ext)+"\n")'
+          lekalo-external-tool --build-services
+          test "$(git -C "$CLI_SOURCE" rev-parse HEAD)" = "$CLI_COMMIT"
+          cargo build --locked --manifest-path "$CLI_SOURCE/Cargo.toml" --target-dir target -p lekalo-cli --bins
+          test "$(target/debug/lekalo --version | tr -d '\r')" = "lekalo $CLI_VERSION"
+          bin="$(cd target/debug && pwd -P)"
+          suffix=""
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            bin="$(cygpath -am "$bin")"
+            suffix=".exe"
+          fi
+          {
+            echo "LEKALO_BIN=$bin/lekalo$suffix"
+            echo "LEKALO_DEBUG_BIN=$bin/lekalo$suffix"
+            echo "LEKALO_SDK_ORACLE=$bin/adapter-sdk-oracle$suffix"
+          } >> "$GITHUB_ENV"
       - name: Provision PHP 8.3 (issue #54, visible setup step, no project install)
         uses: shivammathur/setup-php@v2
         with:
@@ -102,12 +115,6 @@ jobs:
           # The SDK gate creates its Go module in a disposable directory.
           # There is no repository-root dependency file to use as a cache key.
           cache: false
-      - name: Provision exact Ajv 8.20.0 outside the checkout (issues #32, #48)
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/lekalo-ajv-8.20.0" --ignore-scripts --no-audit --no-fund --no-save ajv@8.20.0
-          export NODE_PATH="$RUNNER_TEMP/lekalo-ajv-8.20.0/node_modules"
-          test "$(node -p "require('ajv/package.json').version")" = "8.20.0"
       - name: Provision the Linux process confinement backend
         if: runner.os == 'Linux'
         run: |
@@ -134,7 +141,7 @@ jobs:
         timeout-minutes: 15
         env:
           LEKALO_SDK_VECTOR_TRACE: "1"
-        run: node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-vectors.mjs --language all
+        run: (cd .ci/candidate && cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- vectors --language all)
       - name: Run the adapter-SDK Go unit smoke (issue #106 review r2 #17)
         # The Go SDK ships its own smoke suite beside the vectors runner
         # so `go test ./...` exercises the runtime directly.
@@ -147,8 +154,8 @@ jobs:
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-conformance.mjs --language all --profile strict --repeats 3 --timeout-ms 60000
-          node scripts/external-tool.mjs lekalo-adapter-sdk scripts/test-adapter-sdk-packages.mjs --verify
+          (cd .ci/candidate && cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- conformance --language all --profile strict --repeats 3 --timeout-ms 60000)
+          (cd .ci/candidate && cargo run --quiet --locked --manifest-path scripts/Cargo.toml -- packages --verify)
       - uses: ./.ci/candidate/.github/actions/expression-conformance
       - name: Remove the CI-only AppArmor launcher prerequisite
         if: always() && runner.os == 'Linux'

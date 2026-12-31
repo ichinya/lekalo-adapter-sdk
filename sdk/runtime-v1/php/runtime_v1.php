@@ -41,9 +41,11 @@ function is_valid_semver(mixed $value): bool
 {
     return is_string($value)
         && preg_match(
-            '/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/D',
-            $value
-        ) === 1;
+            '/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?<pre>[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/D',
+            $value,
+            $matches
+        ) === 1
+        && preg_match('/(?:^|\.)0[0-9]+(?:\.|$)/D', $matches['pre'] ?? '') === 0;
 }
 
 /**

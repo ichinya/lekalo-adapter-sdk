@@ -6,7 +6,7 @@ export const MAX_REQUEST_BYTES = 8 * 1024 * 1024;
 
 const TOKEN_RE = /^[A-Za-z0-9._/@-]{1,128}$/;
 const REQUEST_ID_RE = /^sha256:[a-f0-9]{64}$/;
-const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+const SEMVER_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?<pre>[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const NUMERIC_VERSION_RE = /^(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?$/;
 const MAX_LIST_ITEMS = 128;
 
@@ -31,7 +31,9 @@ export function isValidRequestId(value) {
 }
 
 function isValidSemver(value) {
-  return typeof value === 'string' && SEMVER_RE.test(value);
+  if (typeof value !== 'string') return false;
+  const match = SEMVER_RE.exec(value);
+  return match !== null && !match.groups.pre?.split('.').some(id => /^0[0-9]+$/.test(id));
 }
 
 function parseNumericVersion(value) {
