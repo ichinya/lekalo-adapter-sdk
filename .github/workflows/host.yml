@@ -12,11 +12,25 @@ env:
   CARGO_PROFILE_TEST_DEBUG: '0'
 jobs:
   compatibility:
+    name: ${{ matrix.cli.label == 'native' && format('compatibility ({0})', matrix.os) || format('compatibility ({0}, host {1})', matrix.os, matrix.cli.label) }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-26.04, windows-latest, macos-latest]
+        cli:
+          - label: native
+            version: '1.3.9'
+            source: .
+            commit: 806db45f04470cc8069e4a63722e4d9869f60982
+          - label: '1.3.3'
+            version: '1.3.3'
+            source: .ci/release
+            commit: aad157638c0575e1dcea0da0bd13dffe0f1835d2
+          - label: '1.3.9'
+            version: '1.3.9'
+            source: .ci/release
+            commit: aa36ac2a29ac4307f4190bed9f74dc66ed9a7e3e
     defaults:
       run:
         shell: bash
@@ -25,6 +39,15 @@ jobs:
         with:
           host: 806db45f04470cc8069e4a63722e4d9869f60982
           node: 'true'
+      # The release tags predate the native fixture tools. Keep these tools
+      # on the staging host and build the CLI and oracle from the selected tag.
+      - uses: actions/checkout@v7
+        if: matrix.cli.label != 'native'
+        with:
+          repository: ichinya/lekalo
+          ref: ${{ matrix.cli.commit }}
+          path: .ci/release
+          persist-credentials: false
       - name: Provision pinned external integration packages
         run: lekalo-external-tool --provision
       - name: Use physical temporary paths for synthetic project fixtures
@@ -35,14 +58,20 @@ jobs:
           workspaces: |
             . -> target
             .ci/candidate/scripts -> .ci/candidate/scripts/target
-          shared-key: host-compatibility
+          shared-key: host-compatibility-${{ matrix.cli.label }}
           cache-on-failure: false
-      - name: Build the pinned host and its selected fixture services
+      - name: Build the selected CLI, oracle and fixture services
         shell: bash
+        env:
+          CLI_SOURCE: ${{ matrix.cli.source }}
+          CLI_COMMIT: ${{ matrix.cli.commit }}
+          CLI_VERSION: ${{ matrix.cli.version }}
         run: |
           set -euo pipefail
           lekalo-external-tool --build-services
-          cargo build --locked -p lekalo-cli --bins
+          test "$(git -C "$CLI_SOURCE" rev-parse HEAD)" = "$CLI_COMMIT"
+          cargo build --locked --manifest-path "$CLI_SOURCE/Cargo.toml" --target-dir target -p lekalo-cli --bins
+          test "$(target/debug/lekalo --version | tr -d '\r')" = "lekalo $CLI_VERSION"
           bin="$(cd target/debug && pwd -P)"
           suffix=""
           if [[ "$RUNNER_OS" == Windows ]]; then
