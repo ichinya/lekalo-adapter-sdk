@@ -208,7 +208,9 @@ pub fn is_valid_semver(value: &str) -> bool {
     if let Some(pre) = pre {
         if pre.is_empty()
             || pre.split('.').any(|id| {
-                id.is_empty() || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+                id.is_empty()
+                    || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+                    || (id.bytes().all(|b| b.is_ascii_digit()) && !is_numeric_segment(id))
             })
         {
             return false;
@@ -894,6 +896,17 @@ mod tests {
 
         let bad_input = rt.handle_bytes(&req_bytes("check", json!({}))).unwrap();
         assert_eq!(bad_input.result, json!({"state": "partial", "facts": {}}));
+    }
+
+    #[test]
+    fn runtime_versions_follow_the_shared_semver_cases() {
+        let cases: BTreeMap<String, Vec<String>> =
+            serde_json::from_str(include_str!("../../semver-cases.json")).unwrap();
+        for (group, valid) in [("valid", true), ("invalid", false)] {
+            for version in &cases[group] {
+                assert_eq!(is_valid_semver(version), valid, "{version:?}");
+            }
+        }
     }
 
     #[test]

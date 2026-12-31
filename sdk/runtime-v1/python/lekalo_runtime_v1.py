@@ -17,8 +17,8 @@ MAX_LIST_ITEMS = 128
 _TOKEN_RE = re.compile(r"^[A-Za-z0-9._/@-]{1,128}$")
 _REQUEST_ID_RE = re.compile(r"^sha256:[a-f0-9]{64}$")
 _SEMVER_RE = re.compile(
-    r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
-    r"(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+    r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    r"(?:-(?P<pre>[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
     r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
 )
 _NUMERIC_VERSION_RE = re.compile(r"^(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?$")
@@ -43,7 +43,11 @@ def is_valid_request_id(value: Any) -> bool:
 
 
 def _is_valid_semver(value: Any) -> bool:
-    return isinstance(value, str) and bool(_SEMVER_RE.match(value))
+    match = _SEMVER_RE.fullmatch(value) if isinstance(value, str) else None
+    if not match:
+        return False
+    pre = match.group("pre")
+    return pre is None or all(not re.fullmatch(r"0[0-9]+", part) for part in pre.split("."))
 
 
 def _parse_numeric_version(value: Any) -> tuple[int, ...] | None:
